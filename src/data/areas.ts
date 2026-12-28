@@ -32,13 +32,13 @@ export const AREAS: Area[] = [
     name: "Burleigh Heads",
     region: "Southern Gold Coast",
     state: "QLD",
-    title: "Burleigh Heads Removalists from $160/hr + GST | GoMovers",
+    title: "Burleigh Heads Removalists | GoMovers",
     description:
-      "Removalists in Burleigh Heads, Miami, Burleigh Waters and Palm Beach. 2 movers + truck from $160/hr + GST, fuel and blankets included. Based 5 minutes away in Mermaid Beach.",
+      "Removalists in Burleigh Heads, Miami, Burleigh Waters and Palm Beach. 2 movers + truck, fuel and blankets included. Based 5 minutes away in Mermaid Beach.",
     h1: "Removalists in Burleigh Heads",
     intro: [
       "GoMovers is based in Mermaid Beach, a few minutes up the Gold Coast Highway from Burleigh Heads, so Burleigh moves are home turf for our crews. We move studio units near the beachfront, family homes in Burleigh Waters and West Burleigh, and everything in between.",
-      "You pay from $160/hr + GST for two movers and a 4.5t truck, or from $210/hr + GST for the 6.5t truck on larger homes. Fuel, blankets and trolleys are included, and billing is door-to-door.",
+      "You get two movers and a 4.5t truck, or the 6.5t truck for larger homes, at an hourly rate. Fuel, blankets and trolleys are included, and billing is door-to-door.",
     ],
     localNotes: [
       {
@@ -63,7 +63,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "How much do removalists cost in Burleigh Heads?",
-        a: "GoMovers charges from $160/hr + GST ($176/hr inc GST) for two movers and a 4.5t truck, and from $210/hr + GST for a 6.5t truck. Fuel, blankets and trolleys are included; a call-out fee from $75 + GST applies, based on distance.",
+        a: "It depends on the size of the home, the distance and the access. Fuel, blankets and trolleys are included. Fill in the 2-minute form and your price appears on screen.",
       },
       {
         q: "Can you move me out of a unit with no lift?",
@@ -76,13 +76,13 @@ export const AREAS: Area[] = [
     name: "Southport",
     region: "Central Gold Coast",
     state: "QLD",
-    title: "Southport Removalists from $160/hr + GST | GoMovers",
+    title: "Southport Removalists | GoMovers",
     description:
-      "Removalists in Southport, Labrador, Arundel and Parkwood. Units, apartments and family homes. 2 movers + truck from $160/hr + GST, fully insured to $50,000.",
+      "Removalists in Southport, Labrador, Arundel and Parkwood. Units, apartments and family homes. 2 movers + truck, fully insured to $50,000.",
     h1: "Removalists in Southport",
     intro: [
       "Southport is the Gold Coast's CBD, and it moves more than most suburbs — apartments near the Broadwater, rentals around Griffith University and Gold Coast University Hospital, and family homes in Labrador, Arundel and Parkwood.",
-      "GoMovers moves Southport homes and small offices from $160/hr + GST with two movers and a truck. Fuel, blankets and trolleys are included, time is billed door-to-door and a call-out fee from $75 + GST applies, based on distance.",
+      "GoMovers moves Southport homes and small offices with two movers and a truck. Fuel, blankets and trolleys are included and time is billed door-to-door.",
     ],
     localNotes: [
       {
@@ -120,13 +120,13 @@ export const AREAS: Area[] = [
     name: "Robina",
     region: "Gold Coast",
     state: "QLD",
-    title: "Robina Removalists from $160/hr + GST | GoMovers",
+    title: "Robina Removalists | GoMovers",
     description:
-      "Removalists in Robina, Varsity Lakes, Mudgeeraba and Merrimac. Family homes and townhouses, 4.5t and 6.5t trucks. From $160/hr + GST, fuel included.",
+      "Removalists in Robina, Varsity Lakes, Mudgeeraba and Merrimac. Family homes and townhouses, 4.5t and 6.5t trucks. Fuel included.",
     h1: "Removalists in Robina",
     intro: [
       "Robina and its neighbours — Varsity Lakes, Mudgeeraba, Merrimac and Clear Island Waters — are mostly family homes and townhouses, which means more furniture, more boxes and usually the bigger truck.",
-      "GoMovers moves Robina homes with two movers and a 4.5t truck from $160/hr + GST, or the 6.5t truck from $210/hr + GST for 3- and 4-bedroom homes. Fuel, blankets and trolleys are always included.",
+      "GoMovers moves Robina homes with two movers and a 4.5t truck, or the 6.5t truck for 3- and 4-bedroom homes. Fuel, blankets and trolleys are always included.",
     ],
     localNotes: [
       {
@@ -151,11 +151,11 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Which truck do I need for a 4-bedroom house in Robina?",
-        a: "Usually the 6.5t truck (from $210/hr + GST). It carries a typical family home in one load, which saves the extra hours of a second trip.",
+        a: "Usually the 6.5t truck. It carries a typical family home in one load, which saves the extra hours of a second trip.",
       },
       {
         q: "Is there a charge for travelling to Robina?",
-        a: "Yes, a $75 + GST call-out fee when both addresses are on the central or southern Gold Coast, and more if the other address is further away. Hourly billing is door-to-door: from arrival at your pickup address to finishing at the destination.",
+        a: "Your price takes the distance into account, and you see it in full as soon as you send the quote form, before you book.",
       },
     ],
   },
@@ -166,11 +166,11 @@ export const AREAS: Area[] = [
     state: "QLD",
     title: "Surfers Paradise Removalists — Apartments & High-Rise | GoMovers",
     description:
-      "Apartment and high-rise removalists in Surfers Paradise, Main Beach, Bundall and Isle of Capri. Lift bookings planned, from $160/hr + GST, insured to $50,000.",
+      "Apartment and high-rise removalists in Surfers Paradise, Main Beach, Bundall and Isle of Capri. Lift bookings planned, insured to $50,000.",
     h1: "Removalists in Surfers Paradise",
     intro: [
       "Moving in Surfers Paradise is mostly about towers: lift bookings, loading docks, low basement clearances and body corporate rules. Get those right and the move is quick. Get them wrong and you pay for a crew waiting at the kerb.",
-      "GoMovers plans every Surfers job around your building's rules. Two movers and a truck from $160/hr + GST, with fuel, blankets and trolleys included and $50,000 transit insurance on every move.",
+      "GoMovers plans every Surfers job around your building's rules. Two movers and a truck, with fuel, blankets and trolleys included and $50,000 transit insurance on every move.",
     ],
     localNotes: [
       {
@@ -208,13 +208,13 @@ export const AREAS: Area[] = [
     name: "Broadbeach",
     region: "Central Gold Coast",
     state: "QLD",
-    title: "Broadbeach Removalists from $160/hr + GST | GoMovers",
+    title: "Broadbeach Removalists | GoMovers",
     description:
-      "Removalists in Broadbeach, Broadbeach Waters, Mermaid Waters and Nobby Beach. Apartments and canal homes, 2 movers + truck from $160/hr + GST.",
+      "Removalists in Broadbeach, Broadbeach Waters, Mermaid Waters and Nobby Beach. Apartments and canal homes, 2 movers + truck.",
     h1: "Removalists in Broadbeach",
     intro: [
       "Broadbeach sits right next to our base in Mermaid Beach. We move apartments along the beachfront and around Pacific Fair, and canal homes in Broadbeach Waters and Mermaid Waters.",
-      "Two movers and a 4.5t truck from $160/hr + GST, or the 6.5t truck from $210/hr + GST for larger homes. Fuel, blankets and trolleys included, door-to-door billing.",
+      "Two movers and a 4.5t truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys included, door-to-door billing.",
     ],
     localNotes: [
       {
@@ -243,7 +243,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "How much does a move in Broadbeach cost?",
-        a: "From $160/hr + GST for two movers and a 4.5t truck, or $210/hr + GST for the 6.5t truck. The total depends on volume, stairs or lifts and the drive between addresses.",
+        a: "It depends on volume, stairs or lifts and the distance. Fill in the 2-minute form and your price appears on screen.",
       },
     ],
   },
@@ -254,11 +254,11 @@ export const AREAS: Area[] = [
     state: "QLD",
     title: "Coomera Removalists — Northern Gold Coast | GoMovers",
     description:
-      "Removalists in Coomera, Upper Coomera, Pimpama, Ormeau and Helensvale. New estates and family homes, from $160/hr + GST. Halfway to Brisbane, so no long drive.",
+      "Removalists in Coomera, Upper Coomera, Pimpama, Ormeau and Helensvale. New estates and family homes. Halfway to Brisbane, so no long drive.",
     h1: "Removalists in Coomera and the northern Gold Coast",
     intro: [
       "Coomera, Upper Coomera, Pimpama and Ormeau are some of the fastest-growing suburbs on the Gold Coast, full of new estates and young families. Many of the moves we do here are into brand-new homes, or from Brisbane to the Gold Coast.",
-      "Being halfway between Brisbane and the southern Gold Coast, the northern suburbs are well suited to both directions of the corridor. From $160/hr + GST with two movers and a truck, fuel and blankets included.",
+      "Being halfway between Brisbane and the southern Gold Coast, the northern suburbs are well suited to both directions of the corridor. Two movers and a truck, with fuel and blankets included.",
     ],
     localNotes: [
       {
@@ -298,11 +298,11 @@ export const AREAS: Area[] = [
     state: "QLD",
     title: "Nerang Removalists — Gold Coast Hinterland | GoMovers",
     description:
-      "Removalists in Nerang, Highland Park, Gilston and the Gold Coast hinterland. Steep driveways and acreage handled. From $160/hr + GST, insured to $50,000.",
+      "Removalists in Nerang, Highland Park, Gilston and the Gold Coast hinterland. Steep driveways and acreage handled. Insured to $50,000.",
     h1: "Removalists in Nerang and the hinterland",
     intro: [
       "Nerang is the gateway to the Gold Coast hinterland. Moves here range from standard family homes in Highland Park and Pacific Pines to acreage properties towards Gilston and Advancetown with long, steep driveways.",
-      "GoMovers moves Nerang homes from $160/hr + GST with two movers and a truck, or $210/hr + GST for the 6.5t truck. Fuel, blankets and trolleys are included.",
+      "GoMovers moves Nerang homes with two movers and a truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys are included.",
     ],
     localNotes: [
       {
@@ -342,11 +342,11 @@ export const AREAS: Area[] = [
     state: "NSW",
     title: "Tweed Heads Removalists — Cross-Border Moves | GoMovers",
     description:
-      "Removalists in Tweed Heads, Banora Point, Kingscliff and Coolangatta. Cross-border QLD–NSW moves, from $160/hr + GST, fuel included, insured to $50,000.",
+      "Removalists in Tweed Heads, Banora Point, Kingscliff and Coolangatta. Cross-border QLD–NSW moves, fuel included, insured to $50,000.",
     h1: "Removalists in Tweed Heads",
     intro: [
       "Tweed Heads and Coolangatta are twin towns split by the Queensland–New South Wales border, and plenty of our moves cross it — Gold Coast to Tweed, Tweed to Brisbane, and along the Tweed Coast to Kingscliff and Cabarita.",
-      "Cross-border moves use the same hourly rate as local ones: from $160/hr + GST for two movers and a truck, door-to-door, with fuel, blankets and trolleys included.",
+      "Cross-border moves use the same hourly rate as local ones: two movers and a truck, door-to-door, with fuel, blankets and trolleys included.",
     ],
     localNotes: [
       {
@@ -371,7 +371,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Do you charge extra to cross the border?",
-        a: "No. Cross-border moves use the same hourly rate — from $160/hr + GST — billed door-to-door, with fuel included. As with any move, a call-out fee applies based on distance.",
+        a: "No. Cross-border moves use the same hourly rate, billed door-to-door, with fuel included. As with any move, the price also depends on the distance.",
       },
       {
         q: "Which time zone is my booking in?",
@@ -384,13 +384,13 @@ export const AREAS: Area[] = [
     name: "Brisbane",
     region: "Brisbane & surrounds",
     state: "QLD",
-    title: "Brisbane Removalists from $160/hr + GST | GoMovers",
+    title: "Brisbane Removalists | GoMovers",
     description:
-      "Brisbane removalists for units, Queenslanders and family homes. 2 movers + truck from $160/hr + GST, fuel and blankets included, door-to-door billing, 4.9★.",
+      "Brisbane removalists for units, Queenslanders and family homes. 2 movers + truck, fuel and blankets included, door-to-door billing, 4.9★.",
     h1: "Removalists in Brisbane",
     intro: [
       "GoMovers moves homes and offices across Brisbane — inner-city apartments in New Farm, West End and South Brisbane, Queenslanders on stumps in the older suburbs, and family homes from the northside to the bayside. We also do a lot of moves between Brisbane and the Gold Coast.",
-      "Two movers and a 4.5t truck from $160/hr + GST, or the 6.5t truck from $210/hr + GST. Fuel, blankets and trolleys are included and billing is door-to-door, with the final figure confirmed before we start.",
+      "Two movers and a 4.5t truck, or the 6.5t truck. Fuel, blankets and trolleys are included and billing is door-to-door, with the final figure confirmed before we start.",
     ],
     localNotes: [
       {
@@ -415,7 +415,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "How much do removalists cost in Brisbane?",
-        a: "GoMovers charges from $160/hr + GST ($176/hr inc GST) for two movers and a 4.5t truck, and from $210/hr + GST for a 6.5t truck. Fuel, blankets and trolleys are included, with no fuel levy. A call-out fee applies, based on distance.",
+        a: "It depends on the size of the home, the distance and the access. Fuel, blankets and trolleys are included. Fill in the 2-minute form and your price appears on screen.",
       },
       {
         q: "Do you cover the whole of Brisbane?",
@@ -428,13 +428,13 @@ export const AREAS: Area[] = [
     name: "Logan",
     region: "Between Brisbane and the Gold Coast",
     state: "QLD",
-    title: "Logan Removalists from $160/hr + GST | GoMovers",
+    title: "Logan Removalists | GoMovers",
     description:
-      "Removalists in Logan, Springwood, Beenleigh, Shailer Park and Browns Plains. Family homes, from $160/hr + GST, fuel and blankets included, insured to $50,000.",
+      "Removalists in Logan, Springwood, Beenleigh, Shailer Park and Browns Plains. Family homes, fuel and blankets included, insured to $50,000.",
     h1: "Removalists in Logan",
     intro: [
       "Logan sits right in the middle of the Brisbane–Gold Coast corridor we work every day. We move homes in Springwood, Shailer Park, Loganholme, Beenleigh, Browns Plains and across the city.",
-      "Two movers and a 4.5t truck from $160/hr + GST, or the 6.5t truck from $210/hr + GST for larger homes. Fuel, blankets and trolleys are included, and billing is door-to-door.",
+      "Two movers and a 4.5t truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys are included, and billing is door-to-door.",
     ],
     localNotes: [
       {
@@ -474,11 +474,11 @@ export const AREAS: Area[] = [
     state: "QLD",
     title: "Redlands Removalists — Cleveland, Capalaba, Redland Bay | GoMovers",
     description:
-      "Removalists in the Redlands: Cleveland, Capalaba, Victoria Point, Redland Bay and Wellington Point. From $160/hr + GST, fuel included, insured to $50,000.",
+      "Removalists in the Redlands: Cleveland, Capalaba, Victoria Point, Redland Bay and Wellington Point. Fuel included, insured to $50,000.",
     h1: "Removalists in the Redlands",
     intro: [
       "We move homes across mainland Redland City — Cleveland, Capalaba, Alexandra Hills, Wellington Point, Thornlands, Victoria Point and Redland Bay. Plenty of our Redlands moves are to or from Brisbane and the Gold Coast.",
-      "Two movers and a 4.5t truck from $160/hr + GST, or the 6.5t truck from $210/hr + GST for larger homes. Fuel, blankets and trolleys included, billed door-to-door.",
+      "Two movers and a 4.5t truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys included, billed door-to-door.",
     ],
     localNotes: [
       {
@@ -518,11 +518,11 @@ export const AREAS: Area[] = [
     state: "NSW",
     title: "Byron Bay Removalists — Northern Rivers | GoMovers",
     description:
-      "Removalists for Byron Bay, Ballina, Lennox Head, Bangalow and the Northern Rivers. Gold Coast–Byron and Brisbane–Byron moves, from $160/hr + GST.",
+      "Removalists for Byron Bay, Ballina, Lennox Head, Bangalow and the Northern Rivers. Gold Coast–Byron and Brisbane–Byron moves.",
     h1: "Removalists in Byron Bay and the Northern Rivers",
     intro: [
       "GoMovers covers Byron Bay and the Northern Rivers — Suffolk Park, Bangalow, Lennox Head, Ballina and Mullumbimby — as well as moves between Byron and the Gold Coast or Brisbane.",
-      "The rate is the same as anywhere else we work: from $160/hr + GST for two movers and a truck, with fuel, blankets and trolleys included and door-to-door billing.",
+      "The hourly rate is the same as anywhere else we work: two movers and a truck, with fuel, blankets and trolleys included and door-to-door billing.",
     ],
     localNotes: [
       {

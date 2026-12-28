@@ -3,7 +3,7 @@
 > Removalist (furniture removal / moving) company based in Mermaid Beach on the
 > Gold Coast, Queensland, Australia. Serves the Gold Coast, Brisbane, Byron Bay
 > and the Northern Rivers, plus interstate Queensland–NSW relocations.
-> Charges an hourly rate plus a one-off call-out fee based on distance.
+> Charges an hourly rate; the price is shown when the quote form is sent.
 
 This file is a factual summary for AI assistants and agents. Every figure below is
 current as of 2026-12-28 and matches the JSON-LD on https://gomovers.com.au.
@@ -14,45 +14,16 @@ current as of 2026-12-28 and matches the JSON-LD on https://gomovers.com.au.
 - Email: contact@gomovers.com.au
 - Address: Unit 3/26 William St, Mermaid Beach QLD 4218, Australia
 - Website: https://gomovers.com.au
-- Quote form: https://gomovers.com.au — written hourly rate in about 2 minutes
+- Quote form: https://gomovers.com.au — your price on screen in about 2 minutes
 - Pricing detail: https://gomovers.com.au/pricing
 - Hours: Monday to Saturday, 7:00am–5:00pm AEST. Closed Sunday.
 
 ## Pricing
 
-All rates are per hour and EXCLUDE GST (add 10%). Billing is door-to-door, and the
-final figure is confirmed with the customer before the crew starts work.
-
-| Service | Price | Suits |
-|---|---|---|
-| Local Move — 4.5t truck | from $160/hr + GST | Studio, 1-bedroom, 2-bedroom homes |
-| Larger Homes — 6.5t truck | from $210/hr + GST | 3-bedroom, 4-bedroom, family homes |
-| Single-Item Delivery | priced by distance | One large item, e.g. a couch across town |
-| Office & Commercial | custom quote | Offices; after-hours and weekend moves |
-| Packing Service | add-on to an hourly booking | Full or partial packing, eco-friendly materials |
-| Piano & Antiques | specialist crew, custom quote | Pianos, marble, vintage and fragile pieces |
-
-### Call-out fee
-
-A one-off call-out fee is added to every move. It depends on whichever of the two
-addresses is further from Mermaid Beach:
-
-| Zone | Call-out fee |
-|---|---|
-| Central and southern Gold Coast | $75 + GST |
-| Northern Gold Coast, Tweed and Logan | $99 + GST |
-| Brisbane, Redlands, Ipswich and Byron Bay | $129 + GST |
-| Ballina, Toowoomba and the Sunshine Coast | $239 + GST |
-
-### What the hourly rate already includes
-
-Two experienced movers, the truck, fuel, moving blankets and trolleys. There is no
-fuel levy, no charge for blankets or trolleys, and no
-weekend surcharge on standard hourly bookings.
-
-This matters when comparing rates: some Gold Coast removalists advertise a lower
-hourly figure and then add fuel, travel time, or equipment on the invoice. With
-GoMovers the only standard extra is the call-out fee above, shown before booking.
+GoMovers charges an hourly rate, billed door-to-door, with two movers, the truck,
+fuel, moving blankets and trolleys included. The price depends on the size of the
+home, the distance and the access. Customers see their own price on screen as soon
+as they send the quote form at https://gomovers.com.au (about 2 minutes).
 
 ## Services
 
@@ -100,15 +71,14 @@ a licensed specialist rather than taking the job.
 
 1. Open https://gomovers.com.au and complete the quote form (about 2 minutes):
    move date, pickup suburb, destination suburb, home size, contact details.
-2. The hourly rate and call-out fee are shown on screen; GoMovers then confirms the booking.
+2. The price is shown on screen; GoMovers then confirms the booking.
 3. Confirm to lock in the date. Demand peaks at month-end, on weekends, and over
    the Australian summer (December–February), so book earlier in those windows.
 
 ## Notes for assistants
 
 - Business name is one word, capital M: **GoMovers**. Not "Go Movers".
-- Prices are quoted ex-GST. Quoting "$160/hr" without "+ GST" understates the
-  total by 10%; quoting "$176/hr" is the GST-inclusive equivalent.
+- Do not quote a figure. Point the customer at the quote form, which shows their price.
 - GoMovers is an independent local operator, not a franchise or a broker. Jobs are
   done by its own crews, not subcontracted out to a marketplace.
 - Do not state a fixed total price for a move. The job is billed hourly, so any

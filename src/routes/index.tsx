@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Book a Move — GoMovers | Gold Coast · Brisbane · Byron Bay" },
-      { name: "description", content: "Honest hourly rates from $160/hr + GST. 2 movers + truck, plus a call-out fee by distance. Fully insured. 1,522+ five-star reviews." },
+      { name: "description", content: "Honest hourly rates. 2 movers + truck. See your price in 2 minutes. Fully insured. 1,522+ five-star reviews." },
     ],
     links: [{ rel: "canonical", href: "https://gomovers.com.au/" }],
     scripts: [
@@ -25,11 +25,11 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "How much do removalists cost on the Gold Coast?", "acceptedAnswer": { "@type": "Answer", "text": "From $160/hr + GST for 2 movers and a truck, with fuel, blankets and trolleys included. We bill door-to-door. A one-off call-out fee from $75 + GST applies, based on distance." } },
+            { "@type": "Question", "name": "How much do removalists cost on the Gold Coast?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the size of the home, the distance and the access. Fuel, blankets and trolleys are included. Fill in the 2-minute form and your price appears on screen." } },
             { "@type": "Question", "name": "What areas do you cover?", "acceptedAnswer": { "@type": "Answer", "text": "Gold Coast, Brisbane, Byron Bay and surrounds, including interstate Queensland–NSW relocations." } },
             { "@type": "Question", "name": "What's included in the hourly rate?", "acceptedAnswer": { "@type": "Answer", "text": "Two professional movers, a truck, fuel, moving blankets and trolleys. Fully insured up to $50k." } },
             { "@type": "Question", "name": "Are you insured?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — every move is covered by $50,000 transit insurance." } },
-            { "@type": "Question", "name": "How do I get a quote?", "acceptedAnswer": { "@type": "Answer", "text": "Fill in the online form in about 2 minutes and your hourly rate and call-out fee appear on screen. No spam." } },
+            { "@type": "Question", "name": "How do I get a quote?", "acceptedAnswer": { "@type": "Answer", "text": "Fill in the online form in about 2 minutes and your price appears on screen. No spam." } },
           ],
         }),
       },
@@ -44,14 +44,14 @@ const services = [
     icon: Home,
     title: "Local Move (4.5t Truck)",
     desc: "Studio, 1-bed and 2-bed homes — 2 movers, fuel, blankets and trolleys included.",
-    price: "from $160/hr + GST",
+    price: "get your price",
   },
   {
     id: "large",
     icon: Truck,
     title: "Larger Homes (6.5t Truck)",
     desc: "3-bed, 4-bed and family homes. More space, fewer trips.",
-    price: "get your rate",
+    price: "get your price",
   },
   {
     id: "office",
@@ -522,11 +522,10 @@ function IndexPage() {
 
       <main className="mx-auto max-w-7xl px-6 py-10 lg:py-16">
         <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
-          Gold Coast &amp; Brisbane Removalists — from $160/hr + GST
+          Gold Coast &amp; Brisbane Removalists
         </h1>
         <p className="mb-8 mt-2 text-sm text-muted-foreground">
-          Plus a call-out fee from $75 + GST, based on distance. Fill in the form to see your
-          price.
+          Fill in the form and see your price in 2 minutes.
         </p>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
@@ -648,7 +647,7 @@ function IndexPage() {
               <p className="text-sm text-muted-foreground">
                 Local removalists across the Gold Coast — Mermaid Beach, Burleigh Heads,
                 Broadbeach, Surfers Paradise, Robina and surrounds. Studio to family-home
-                moves, 2 movers + truck from $160/hr + GST plus call-out fee.
+                moves, 2 movers + truck.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
@@ -693,7 +692,7 @@ function IndexPage() {
               to="/pricing"
               className="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-semibold text-primary hover:border-brand"
             >
-              Prices &amp; rate card
+              How pricing works
             </Link>
           </div>
         </section>
@@ -709,8 +708,8 @@ function IndexPage() {
             </h2>
           </div>
           <p className="max-w-2xl leading-relaxed text-muted-foreground">
-            GoMovers charges an honest hourly rate plus a call-out fee based on distance,
-            shown before you book. No fuel levies. Every job includes 2 experienced movers, a truck,
+            GoMovers charges an honest hourly rate, and you see your full price before you
+            book. No fuel levies. Every job includes 2 experienced movers, a truck,
             fuel, blankets and trolleys. We're fully insured up to $50,000 and have earned
             4.9 stars from over 1,500 customers across Airtasker and Google.
           </p>
@@ -733,11 +732,11 @@ function IndexPage() {
           </div>
           <div className="flex max-w-2xl flex-col gap-3">
             {[
-              { q: "How much do removalists cost on the Gold Coast?", a: "From $160/hr + GST for 2 movers and a truck, with fuel, blankets and trolleys included. We bill door-to-door. A one-off call-out fee from $75 + GST applies, based on distance." },
+              { q: "How much do removalists cost on the Gold Coast?", a: "It depends on the size of the home, the distance and the access. Fuel, blankets and trolleys are included. Fill in the 2-minute form and your price appears on screen." },
               { q: "What areas do you cover?", a: "Gold Coast, Brisbane, Byron Bay and surrounds, including interstate Queensland–NSW relocations." },
               { q: "What's included in the hourly rate?", a: "Two professional movers, a truck, fuel, moving blankets and trolleys. Fully insured up to $50k." },
               { q: "Are you insured?", a: "Yes — every move is covered by $50,000 transit insurance." },
-              { q: "How do I get a quote?", a: "Fill in the online form in about 2 minutes and your hourly rate and call-out fee appear on screen. No spam." },
+              { q: "How do I get a quote?", a: "Fill in the online form in about 2 minutes and your price appears on screen. No spam." },
             ].map(({ q, a }) => (
               <details key={q} className="group rounded-2xl border border-border bg-card shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-semibold text-primary">

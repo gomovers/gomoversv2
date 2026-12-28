@@ -6,7 +6,7 @@ import { SeoLayout, TrustStrip, QuoteCta, SITE, breadcrumbSchema } from "@/compo
 const URL = `${SITE}/removalists`;
 const TITLE = "Areas We Serve — Gold Coast, Brisbane & Northern NSW Removalists | GoMovers";
 const DESCRIPTION =
-  "GoMovers covers the Gold Coast, Brisbane, Logan, the Redlands, Tweed Heads and Byron Bay. Honest hourly rates from $160/hr + GST, fuel and blankets included.";
+  "GoMovers covers the Gold Coast, Brisbane, Logan, the Redlands, Tweed Heads and Byron Bay. Honest hourly rates, fuel and blankets included.";
 
 export const Route = createFileRoute("/removalists/")({
   head: () => ({
@@ -43,7 +43,7 @@ function AreasIndex() {
       <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
         GoMovers works the whole corridor from Redcliffe and Brisbane down through Logan,
         the Redlands and the Gold Coast, across the border to Tweed Heads and on to Byron Bay
-        and the Northern Rivers. Same honest rate everywhere: from $160/hr + GST for two
+        and the Northern Rivers. Same honest hourly rate everywhere: two
         movers and a truck, billed door-to-door.
       </p>
       <TrustStrip />

@@ -57,13 +57,13 @@ export function TrustStrip() {
   );
 }
 
-export function QuoteCta({ heading = "Get a written quote in 2 minutes" }: { heading?: string }) {
+export function QuoteCta({ heading = "See your price in 2 minutes" }: { heading?: string }) {
   return (
     <section className="mt-14 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
       <h2 className="text-xl font-extrabold text-primary">{heading}</h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Tell us the move date, both suburbs and the size of the home. You'll get a written
-        hourly rate and estimated hours by email — no phone call needed.
+        Tell us the move date, both suburbs and the size of the home. You'll see your
+        price on screen.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
@@ -134,7 +134,7 @@ export function SeoFooter() {
             ))}
             <li>
               <Link to="/pricing" className="text-primary-foreground/80 hover:text-brand">
-                Prices &amp; rate card
+                How pricing works
               </Link>
             </li>
             <li>

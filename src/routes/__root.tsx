@@ -31,7 +31,7 @@ const BUSINESS_SCHEMA = {
   name: "GoMovers",
   alternateName: "GoMovers Removals",
   description:
-    "Gold Coast removalist serving the Gold Coast, Brisbane and Byron Bay. Honest hourly rates from $160/hr + GST with two movers, the truck, fuel, blankets and trolleys included. Door-to-door billing, fully insured, written quote in about 2 minutes.",
+    "Gold Coast removalist serving the Gold Coast, Brisbane and Byron Bay. Honest hourly rates with two movers, the truck, fuel, blankets and trolleys included. Door-to-door billing, fully insured, written quote in about 2 minutes.",
   url: SITE,
   image: `${SITE}/assets/logo_final-0gIALZtD.png`,
   logo: `${SITE}/icon-512.png`,
@@ -51,7 +51,7 @@ const BUSINESS_SCHEMA = {
     longitude: 153.4356,
   },
   hasMap: "https://maps.app.goo.gl/FZpwTAAiWAGw77gd8",
-  priceRange: "$160-$210 per hour + GST",
+  priceRange: "$$",
   currenciesAccepted: "AUD",
   paymentAccepted: "Cash, Credit Card, Bank Transfer",
   numberOfEmployees: { "@type": "QuantitativeValue", minValue: 2 },
@@ -88,8 +88,7 @@ const BUSINESS_SCHEMA = {
     ratingCount: "1562",
     reviewCount: "1562",
   },
-  // Rate card, machine-readable. This is what lets an assistant compare
-  // GoMovers on price instead of skipping it for lack of data.
+  // Services only. Prices are shown to the customer after the quote form.
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "GoMovers removal services",
@@ -99,16 +98,6 @@ const BUSINESS_SCHEMA = {
         name: "Local Move (4.5t truck)",
         description:
           "Studio, 1-bedroom and 2-bedroom homes. Includes 2 experienced movers, the truck, fuel, moving blankets and trolleys. Billed door-to-door.",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: 160,
-          minPrice: 160,
-          priceCurrency: "AUD",
-          unitCode: "HUR",
-          unitText: "per hour",
-          valueAddedTaxIncluded: false,
-          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "HUR" },
-        },
         itemOffered: {
           "@type": "Service",
           name: "Local furniture removal",
@@ -121,16 +110,6 @@ const BUSINESS_SCHEMA = {
         name: "Larger Homes (6.5t truck)",
         description:
           "3-bedroom, 4-bedroom and family homes. More space means fewer trips. Includes 2 movers, the truck, fuel, blankets and trolleys.",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: 210,
-          minPrice: 210,
-          priceCurrency: "AUD",
-          unitCode: "HUR",
-          unitText: "per hour",
-          valueAddedTaxIncluded: false,
-          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "HUR" },
-        },
         itemOffered: {
           "@type": "Service",
           name: "Large home furniture removal",
@@ -201,11 +180,6 @@ const BUSINESS_SCHEMA = {
     },
     {
       "@type": "PropertyValue",
-      name: "Call-out fee",
-      value: "One-off fee based on distance from Mermaid Beach: AUD $75, $99, $129 or $239 + GST. Shown with the quote before booking.",
-    },
-    {
-      "@type": "PropertyValue",
       name: "Not charged",
       value: "No fuel levy, no equipment charge, no weekend surcharge on standard hourly bookings.",
     },
@@ -227,8 +201,8 @@ const BUSINESS_SCHEMA = {
   ],
   potentialAction: {
     "@type": "ReserveAction",
-    name: "Get a written quote",
-    description: "Online quote form, about 2 minutes, written hourly rate by email.",
+    name: "Get a quote",
+    description: "Online quote form, about 2 minutes. The price appears on screen when it is sent.",
     target: {
       "@type": "EntryPoint",
       urlTemplate: SITE,
@@ -319,11 +293,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GoMovers — Gold Coast & Brisbane Removalists | from $160/hr" },
-      { name: "description", content: "Honest hourly rates from $160/hr + GST. 2 movers + truck. Door-to-door billing. Fully insured. Rated 4.9 from 1,562 reviews across Airtasker and Google. Serving Gold Coast, Brisbane & Byron Bay." },
+      { title: "GoMovers — Gold Coast & Brisbane Removalists | Quote in 2 minutes" },
+      { name: "description", content: "Honest hourly rates. 2 movers + truck. Door-to-door billing. Fully insured. Rated 4.9 from 1,562 reviews across Airtasker and Google. Serving Gold Coast, Brisbane & Byron Bay." },
       { name: "author", content: "GoMovers" },
-      { property: "og:title", content: "GoMovers — Gold Coast & Brisbane Removalists | from $160/hr" },
-      { property: "og:description", content: "Honest hourly rates from $160/hr + GST. 2 movers + truck, fuel & blankets included. 4.9 stars from 1,562 reviews. Book online in 2 minutes." },
+      { property: "og:title", content: "GoMovers — Gold Coast & Brisbane Removalists | Quote in 2 minutes" },
+      { property: "og:description", content: "Honest hourly rates. 2 movers + truck, fuel & blankets included. 4.9 stars from 1,562 reviews. Book online in 2 minutes." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://gomovers.com.au" },
       { name: "twitter:card", content: "summary" },

@@ -27,12 +27,12 @@ export const SERVICES: Service[] = [
     name: "Gold Coast ↔ Brisbane",
     title: "Gold Coast to Brisbane Removalists — Hourly, Door-to-Door | GoMovers",
     description:
-      "Moving between the Gold Coast and Brisbane? 2 movers + truck from $160/hr + GST, door-to-door, fuel included. No fuel levy, call-out fee by distance. 4.9★ from 1,500+ reviews.",
+      "Moving between the Gold Coast and Brisbane? 2 movers + truck, door-to-door, fuel included. No fuel levy. 4.9★ from 1,500+ reviews.",
     h1: "Gold Coast to Brisbane removalists",
-    priceLine: "From $160/hr + GST · door-to-door · fuel included · plus call-out fee",
+    priceLine: "2 movers + truck · door-to-door · fuel included",
     intro: [
       "The Gold Coast–Brisbane corridor is where GoMovers works every day. We move people in both directions — Gold Coast to Brisbane, Brisbane to the Gold Coast — and everywhere in between: Logan, the Redlands, Coomera and Pimpama.",
-      "It's charged at the same hourly rate as a local move: from $160/hr + GST for two movers and a 4.5t truck, or $210/hr + GST for the 6.5t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy; a call-out fee applies, based on distance.",
+      "It's charged at the same hourly rate as a local move, with two movers and a 4.5t or 6.5t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy. The price also depends on the distance.",
     ],
     points: [
       {
@@ -45,12 +45,12 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Written estimate first",
-        body: "Tell us both suburbs and the size of the home and you'll get a written rate and likely hours before you book.",
+        body: "Tell us both suburbs and the size of the home and you'll see your price on screen before you book.",
       },
     ],
     howItWorks: [
       "Request a quote online in about 2 minutes: date, both suburbs and home size.",
-      "Get a written hourly rate and estimated hours by email.",
+      "See your price on screen as soon as you send the form.",
       "On the day, the crew loads, drives and unloads — you pay door-to-door time only.",
     ],
     review: {
@@ -61,11 +61,11 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: "How much does it cost to move from the Gold Coast to Brisbane?",
-        a: "GoMovers charges from $160/hr + GST for two movers and a 4.5t truck, or from $210/hr + GST for the 6.5t truck, billed door-to-door. The total depends on the volume, access (stairs, lifts) and traffic. Request a quote for a written estimate of the hours.",
+        a: "It depends on the volume, the distance, access (stairs, lifts) and traffic. Fill in the 2-minute form and your price appears on screen.",
       },
       {
         q: "Is there a fuel levy or travel fee?",
-        a: "There is no fuel levy: fuel is included in the hourly rate. A one-off call-out fee applies based on distance, and we show it with your quote before you book.",
+        a: "There is no fuel levy: fuel is included in the hourly rate. The price does depend on the distance, and you see all of it as soon as you send the quote form.",
       },
       {
         q: "Do you move from Brisbane to the Gold Coast as well?",
@@ -78,12 +78,12 @@ export const SERVICES: Service[] = [
     name: "Interstate QLD–NSW",
     title: "Interstate Removalists QLD to NSW — Tweed & Byron | GoMovers",
     description:
-      "Cross-border removals between Queensland and northern NSW: Gold Coast and Brisbane to Tweed Heads, Kingscliff, Byron Bay and Ballina. From $160/hr + GST, fuel included.",
+      "Cross-border removals between Queensland and northern NSW: Gold Coast and Brisbane to Tweed Heads, Kingscliff, Byron Bay and Ballina. Fuel included.",
     h1: "Interstate removals between Queensland and northern NSW",
-    priceLine: "From $160/hr + GST · same rate across the border · plus call-out fee",
+    priceLine: "2 movers + truck · same hourly rate across the border",
     intro: [
       "GoMovers moves people across the Queensland–New South Wales border every week: Gold Coast and Brisbane to Tweed Heads, Kingscliff, Byron Bay, Ballina and the Northern Rivers — and back again.",
-      "Crossing the border doesn't change the hourly rate. It's the same — from $160/hr + GST for two movers and a truck — billed door-to-door, with fuel, blankets and trolleys included. A call-out fee applies, based on distance.",
+      "Crossing the border doesn't change the hourly rate. You get two movers and a truck, billed door-to-door, with fuel, blankets and trolleys included. As with any move, the price also depends on the distance.",
     ],
     points: [
       {
@@ -101,7 +101,7 @@ export const SERVICES: Service[] = [
     ],
     howItWorks: [
       "Request a quote with both addresses and your home size.",
-      "Get a written hourly rate and estimated hours.",
+      "See your price on screen as soon as you send the form.",
       "We load, drive and unload — billed door-to-door.",
     ],
     faq: [
@@ -111,7 +111,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Is an interstate move more expensive per hour?",
-        a: "No. Moves into northern NSW use the same hourly rate as local moves, with fuel included. The call-out fee depends on distance.",
+        a: "No. Moves into northern NSW use the same hourly rate as local moves, with fuel included. As with any move, the price also depends on the distance.",
       },
     ],
   },

@@ -97,7 +97,7 @@ function ServicePage() {
           to="/pricing"
           className="inline-flex items-center justify-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-bold text-primary shadow-sm"
         >
-          See the full rate card
+          How pricing works
         </Link>
       </div>
 

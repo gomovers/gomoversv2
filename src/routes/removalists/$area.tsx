@@ -48,18 +48,6 @@ export const Route = createFileRoute("/removalists/$area")({
               "@type": "Place",
               name: `${s}, ${area.state === "QLD" ? "Queensland" : "New South Wales"}`,
             })),
-            offers: {
-              "@type": "Offer",
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
-                price: 160,
-                minPrice: 160,
-                priceCurrency: "AUD",
-                unitCode: "HUR",
-                unitText: "per hour",
-                valueAddedTaxIncluded: false,
-              },
-            },
           }),
         },
         {
@@ -97,7 +85,7 @@ function AreaPage() {
         {area.h1}
       </h1>
       <p className="mt-3 text-lg font-semibold text-primary">
-        From $160/hr + GST · 2 movers + truck · fuel and blankets included
+        2 movers + truck · fuel and blankets included
       </p>
 
       <div className="mt-5 flex max-w-3xl flex-col gap-4 leading-relaxed text-muted-foreground">
@@ -119,7 +107,7 @@ function AreaPage() {
           to="/pricing"
           className="inline-flex items-center justify-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-bold text-primary shadow-sm"
         >
-          See the full rate card
+          How pricing works
         </Link>
       </div>
 
@@ -143,7 +131,7 @@ function AreaPage() {
           <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
             {[
               "Two experienced movers",
-              "4.5t truck from $160/hr + GST, or 6.5t from $210/hr + GST",
+              "4.5t or 6.5t truck",
               "Fuel — no fuel levy",
               "Moving blankets, trolleys and straps",
               "$50,000 transit insurance",
@@ -154,12 +142,6 @@ function AreaPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Plus a call-out fee from $75 + GST, based on distance.{" "}
-            <Link to="/pricing" className="font-semibold text-primary underline">
-              See the zones
-            </Link>
-          </p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
           <h2 className="mb-4 font-bold text-primary">Suburbs we cover near {area.name}</h2>

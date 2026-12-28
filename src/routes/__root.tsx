@@ -326,11 +326,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-              {/* Meta Pixel Code - GoMovers */}
+              {/* Meta Pixel Code - GoMovers. Not on /book/: that address is a customer's private link. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','27379141638344500');fbq('track','PageView');",
+              "!function(f,b,e,v,n,t,s){if(f.fbq||location.pathname.indexOf('/book/')===0)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');window.fbq&&(fbq('init','27379141638344500'),fbq('track','PageView'));",
           }}
         />
         <noscript

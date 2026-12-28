@@ -15,6 +15,7 @@ import { Route as RemovalistsIndexRouteImport } from './routes/removalists/index
 import { Route as ServicesServiceRouteImport } from './routes/services/$service'
 import { Route as RemovalistsAreaRouteImport } from './routes/removalists/$area'
 import { Route as Guides7MovingMistakesRouteImport } from './routes/guides/7-moving-mistakes'
+import { Route as BookTokenRouteImport } from './routes/book.$token'
 
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
@@ -46,10 +47,16 @@ const Guides7MovingMistakesRoute = Guides7MovingMistakesRouteImport.update({
   path: '/guides/7-moving-mistakes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookTokenRoute = BookTokenRouteImport.update({
+  id: '/book/$token',
+  path: '/book/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/book/$token': typeof BookTokenRoute
   '/guides/7-moving-mistakes': typeof Guides7MovingMistakesRoute
   '/removalists/$area': typeof RemovalistsAreaRoute
   '/services/$service': typeof ServicesServiceRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/book/$token': typeof BookTokenRoute
   '/guides/7-moving-mistakes': typeof Guides7MovingMistakesRoute
   '/removalists/$area': typeof RemovalistsAreaRoute
   '/services/$service': typeof ServicesServiceRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/book/$token': typeof BookTokenRoute
   '/guides/7-moving-mistakes': typeof Guides7MovingMistakesRoute
   '/removalists/$area': typeof RemovalistsAreaRoute
   '/services/$service': typeof ServicesServiceRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/pricing'
+    | '/book/$token'
     | '/guides/7-moving-mistakes'
     | '/removalists/$area'
     | '/services/$service'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/pricing'
+    | '/book/$token'
     | '/guides/7-moving-mistakes'
     | '/removalists/$area'
     | '/services/$service'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/pricing'
+    | '/book/$token'
     | '/guides/7-moving-mistakes'
     | '/removalists/$area'
     | '/services/$service'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PricingRoute: typeof PricingRoute
+  BookTokenRoute: typeof BookTokenRoute
   Guides7MovingMistakesRoute: typeof Guides7MovingMistakesRoute
   RemovalistsAreaRoute: typeof RemovalistsAreaRoute
   ServicesServiceRoute: typeof ServicesServiceRoute
@@ -152,12 +165,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Guides7MovingMistakesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/book/$token': {
+      id: '/book/$token'
+      path: '/book/$token'
+      fullPath: '/book/$token'
+      preLoaderRoute: typeof BookTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PricingRoute: PricingRoute,
+  BookTokenRoute: BookTokenRoute,
   Guides7MovingMistakesRoute: Guides7MovingMistakesRoute,
   RemovalistsAreaRoute: RemovalistsAreaRoute,
   ServicesServiceRoute: ServicesServiceRoute,

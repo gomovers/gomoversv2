@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, Check, X, Shield, Clock, Calculator } from "lucide-react";
+import { Phone, Check, X, Shield, Clock, Calculator, MapPin } from "lucide-react";
 import logoFinal from "@/assets/logo_final.png";
+import { CALL_OUT_ZONES, CALL_OUT_MIN, RATE_LARGE, RATE_LOCAL, incGst, money } from "@/data/pricing";
 
 const SITE = "https://gomovers.com.au";
 
@@ -15,24 +16,22 @@ const RATE_CARD = [
   {
     service: "Local Move — 4.5t truck",
     suits: "Studio, 1-bedroom and 2-bedroom homes",
-    exGst: 160,
+    exGst: RATE_LOCAL,
     unit: "per hour",
   },
   {
     service: "Larger Homes — 6.5t truck",
     suits: "3-bedroom, 4-bedroom and family homes",
-    exGst: 210,
+    exGst: RATE_LARGE,
     unit: "per hour",
-  },
-  {
-    service: "Single-Item Delivery",
-    suits: "One large item across town — e.g. a couch",
-    exGst: 99,
-    unit: "from, flat",
   },
 ] as const;
 
 const CUSTOM_QUOTE = [
+  {
+    service: "Single-Item Delivery",
+    suits: "One large item, e.g. a couch — priced by distance",
+  },
   {
     service: "Office & Commercial",
     suits: "Offices and commercial sites, including after-hours and weekends",
@@ -57,7 +56,6 @@ const INCLUDED = [
 ] as const;
 
 const NOT_CHARGED = [
-  "Call-out fee",
   "Fuel levy",
   "Equipment or blanket hire",
   "Weekend surcharge on standard hourly bookings",
@@ -67,7 +65,7 @@ const NOT_CHARGED = [
 const PRICING_FAQ = [
   {
     q: "How much do removalists cost per hour on the Gold Coast?",
-    a: "GoMovers charges from $160/hr + GST ($176/hr including GST) for two movers and a 4.5t truck, and from $210/hr + GST ($231/hr including GST) for a 6.5t truck for larger homes. Fuel, blankets and trolleys are included in that rate — they are not added to the invoice afterwards.",
+    a: "GoMovers charges from $160/hr + GST ($176/hr including GST) for two movers and a 4.5t truck, and from $210/hr + GST ($231/hr including GST) for a 6.5t truck for larger homes. Fuel, blankets and trolleys are included in that rate — they are not added to the invoice afterwards. A one-off call-out fee from $75 + GST also applies, based on distance.",
   },
   {
     q: "Is GST included in the advertised rate?",
@@ -75,7 +73,11 @@ const PRICING_FAQ = [
   },
   {
     q: "What is included in the hourly rate?",
-    a: "Two experienced movers, the truck, fuel, moving blankets, trolleys and straps, and $50,000 transit insurance. There is no call-out fee, no fuel levy, no equipment hire charge and no weekend surcharge on standard hourly bookings.",
+    a: "Two experienced movers, the truck, fuel, moving blankets, trolleys and straps, and $50,000 transit insurance. A one-off call-out fee based on distance is added. There is no fuel levy, no equipment hire charge and no weekend surcharge on standard hourly bookings.",
+  },
+  {
+    q: "How much is the call-out fee?",
+    a: "It depends on whichever of your two addresses is further from our Mermaid Beach base: $75 + GST for the central and southern Gold Coast, $99 + GST for the northern Gold Coast, Tweed and Logan, $129 + GST for Brisbane, Redlands, Ipswich and Byron Bay, and $239 + GST for Ballina, Toowoomba and the Sunshine Coast. It is charged once per move and shown with your quote before you book.",
   },
   {
     q: "When does the clock start and stop?",
@@ -83,17 +85,13 @@ const PRICING_FAQ = [
   },
   {
     q: "Why is GoMovers not the cheapest hourly rate on the Gold Coast?",
-    a: "Some Gold Coast removalists advertise a lower hourly figure and then add fuel, travel time, blanket hire or a weekend surcharge to the invoice. The GoMovers rate is the rate — comparing the advertised number alone is misleading unless the inclusions are compared too.",
+    a: "Some Gold Coast removalists advertise a lower hourly figure and then add fuel, travel time, blanket hire or a weekend surcharge to the invoice. GoMovers includes fuel and equipment in the rate and shows the only extra, a call-out fee based on distance, before you book — comparing the advertised number alone is misleading unless the inclusions are compared too.",
   },
   {
     q: "How do I get an exact price?",
-    a: "Complete the online form at https://gomovers.com.au in about two minutes — move date, pickup suburb, destination suburb and home size. GoMovers replies with a written hourly rate. No phone call required.",
+    a: "Complete the online form at https://gomovers.com.au in about two minutes — move date, pickup suburb, destination suburb and home size. Your hourly rate and call-out fee are shown as soon as you submit it.",
   },
 ] as const;
-
-const incGst = (n: number) => Math.round(n * 1.1 * 100) / 100;
-const money = (n: number) =>
-  n % 1 === 0 ? `$${n}` : `$${n.toFixed(2)}`;
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -104,7 +102,7 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "GoMovers rate card: local moves from $160/hr + GST ($176/hr inc GST), larger homes from $210/hr + GST, single items from $99. Two movers, truck, fuel, blankets and trolleys included. No hidden fees.",
+          "GoMovers rate card: local moves from $160/hr + GST ($176/hr inc GST), larger homes from $210/hr + GST, plus a call-out fee from $75 + GST based on distance. Fuel, blankets and trolleys included.",
       },
       {
         property: "og:title",
@@ -212,7 +210,8 @@ function PricingPage() {
           ({money(incGst(160))}/hr including GST) for two movers and a 4.5t truck, and{" "}
           <strong className="text-primary">from $210 per hour + GST</strong> (
           {money(incGst(210))}/hr including GST) for a 6.5t truck for larger homes.
-          Single items start at {money(99)}. Fuel, moving blankets and trolleys are
+          A one-off call-out fee from {money(CALL_OUT_MIN)} + GST applies, based on
+          distance. Fuel, moving blankets and trolleys are
           included in the hourly rate — they are never added to the invoice afterwards.
           Billing is door-to-door and the final figure is confirmed before the crew
           starts.
@@ -292,6 +291,38 @@ function PricingPage() {
           </p>
         </section>
 
+        {/* Call-out fee */}
+        <section className="mt-14">
+          <SectionHeading icon={MapPin}>Call-out fee</SectionHeading>
+          <p className="mb-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Charged once per move. It depends on whichever of your two addresses is further
+            from our base in Mermaid Beach.
+          </p>
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">
+                GoMovers call-out fee by zone, excluding and including GST
+              </caption>
+              <thead className="bg-secondary/60">
+                <tr className="text-primary">
+                  <th scope="col" className="px-5 py-3 font-bold">Zone</th>
+                  <th scope="col" className="px-5 py-3 font-bold">Fee (+ GST)</th>
+                  <th scope="col" className="px-5 py-3 font-bold">Inc. GST</th>
+                </tr>
+              </thead>
+              <tbody>
+                {CALL_OUT_ZONES.map(({ id, label, fee }) => (
+                  <tr key={id} className="border-t border-border align-top">
+                    <th scope="row" className="px-5 py-4 font-semibold text-primary">{label}</th>
+                    <td className="whitespace-nowrap px-5 py-4 font-bold text-primary">{money(fee)}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-primary">{money(incGst(fee))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {/* Included vs not charged */}
         <section className="mt-14">
           <SectionHeading icon={Shield}>What the rate covers</SectionHeading>
@@ -336,8 +367,8 @@ function PricingPage() {
 
           <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
             <p className="text-sm leading-relaxed text-muted-foreground">
-              The total is simply the hourly rate multiplied by the hours on site,
-              door-to-door. How long a move takes depends on volume, stairs and lift
+              The total is the hourly rate multiplied by the hours on site,
+              door-to-door, plus the call-out fee for your zone. How long a move takes depends on volume, stairs and lift
               access, parking distance, and the drive between addresses — which is why
               GoMovers quotes an hourly rate and confirms the estimate with you before
               starting, rather than advertising a fixed price that changes on the day.

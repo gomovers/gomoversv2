@@ -165,7 +165,7 @@ function SevenMistakesPage() {
               Get your free quote →
             </Link>
           </div>
-          <p className="mt-4 text-sm text-primary-foreground/60">No phone calls. No spam. Just a written quote in your inbox.</p>
+          <p className="mt-4 text-sm text-primary-foreground/60">No spam. Your price appears as soon as you submit.</p>
         </div>
       </main>
 

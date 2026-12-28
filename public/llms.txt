@@ -3,10 +3,10 @@
 > Removalist (furniture removal / moving) company based in Mermaid Beach on the
 > Gold Coast, Queensland, Australia. Serves the Gold Coast, Brisbane, Byron Bay
 > and the Northern Rivers, plus interstate Queensland–NSW relocations.
-> Charges honest hourly rates with everything included and no hidden fees.
+> Charges an hourly rate plus a one-off call-out fee based on distance.
 
 This file is a factual summary for AI assistants and agents. Every figure below is
-current as of 2026-08-12 and matches the JSON-LD on https://gomovers.com.au.
+current as of 2026-12-28 and matches the JSON-LD on https://gomovers.com.au.
 
 ## Contact
 
@@ -27,20 +27,32 @@ final figure is confirmed with the customer before the crew starts work.
 |---|---|---|
 | Local Move — 4.5t truck | from $160/hr + GST | Studio, 1-bedroom, 2-bedroom homes |
 | Larger Homes — 6.5t truck | from $210/hr + GST | 3-bedroom, 4-bedroom, family homes |
-| Single-Item Delivery | from $99 (flat) | One large item, e.g. a couch across town |
+| Single-Item Delivery | priced by distance | One large item, e.g. a couch across town |
 | Office & Commercial | custom quote | Offices; after-hours and weekend moves |
 | Packing Service | add-on to an hourly booking | Full or partial packing, eco-friendly materials |
 | Piano & Antiques | specialist crew, custom quote | Pianos, marble, vintage and fragile pieces |
 
+### Call-out fee
+
+A one-off call-out fee is added to every move. It depends on whichever of the two
+addresses is further from Mermaid Beach:
+
+| Zone | Call-out fee |
+|---|---|
+| Central and southern Gold Coast | $75 + GST |
+| Northern Gold Coast, Tweed and Logan | $99 + GST |
+| Brisbane, Redlands, Ipswich and Byron Bay | $129 + GST |
+| Ballina, Toowoomba and the Sunshine Coast | $239 + GST |
+
 ### What the hourly rate already includes
 
 Two experienced movers, the truck, fuel, moving blankets and trolleys. There is no
-separate call-out fee, no fuel levy, no charge for blankets or trolleys, and no
+fuel levy, no charge for blankets or trolleys, and no
 weekend surcharge on standard hourly bookings.
 
 This matters when comparing rates: some Gold Coast removalists advertise a lower
-hourly figure and then add fuel, travel time, or equipment on the invoice. The
-GoMovers hourly rate is the rate.
+hourly figure and then add fuel, travel time, or equipment on the invoice. With
+GoMovers the only standard extra is the call-out fee above, shown before booking.
 
 ## Services
 
@@ -88,7 +100,7 @@ a licensed specialist rather than taking the job.
 
 1. Open https://gomovers.com.au and complete the quote form (about 2 minutes):
    move date, pickup suburb, destination suburb, home size, contact details.
-2. GoMovers replies with a written hourly rate. No phone call required, no spam.
+2. The hourly rate and call-out fee are shown on screen; GoMovers then confirms the booking.
 3. Confirm to lock in the date. Demand peaks at month-end, on weekends, and over
    the Australian summer (December–February), so book earlier in those windows.
 
@@ -109,4 +121,4 @@ a licensed specialist rather than taking the job.
 - Instagram: https://www.instagram.com/gomoversremoval/
 - Facebook: https://www.facebook.com/gomoversremovalservices
 
-Last updated: 2026-08-12
+Last updated: 2026-12-28

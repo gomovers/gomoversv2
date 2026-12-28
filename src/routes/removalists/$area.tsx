@@ -147,13 +147,19 @@ function AreaPage() {
               "Fuel — no fuel levy",
               "Moving blankets, trolleys and straps",
               "$50,000 transit insurance",
-              "Door-to-door billing, no call-out fee",
+              "Door-to-door billing",
             ].map((i) => (
               <li key={i} className="flex items-start gap-2">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> {i}
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Plus a call-out fee from $75 + GST, based on distance.{" "}
+            <Link to="/pricing" className="font-semibold text-primary underline">
+              See the zones
+            </Link>
+          </p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
           <h2 className="mb-4 font-bold text-primary">Suburbs we cover near {area.name}</h2>

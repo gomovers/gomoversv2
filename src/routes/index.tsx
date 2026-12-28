@@ -9,12 +9,13 @@ import { GuideDownload } from "@/components/GuideDownload";
 import { ClientOnly } from "@/components/ClientOnly";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
+import { incGst, money, type Estimate } from "@/data/pricing";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Book a Move — GoMovers | Gold Coast · Brisbane · Byron Bay" },
-      { name: "description", content: "Honest hourly rates from $160/hr + GST. 2 movers + truck. Door-to-door billing. Fully insured. 1,522+ five-star reviews." },
+      { name: "description", content: "Honest hourly rates from $160/hr + GST. 2 movers + truck, plus a call-out fee by distance. Fully insured. 1,522+ five-star reviews." },
     ],
     links: [{ rel: "canonical", href: "https://gomovers.com.au/" }],
     scripts: [
@@ -24,11 +25,11 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "How much do removalists cost on the Gold Coast?", "acceptedAnswer": { "@type": "Answer", "text": "From $160/hr + GST for 2 movers and a truck, with fuel, blankets and trolleys included. We bill door-to-door and confirm the final figure before we start." } },
+            { "@type": "Question", "name": "How much do removalists cost on the Gold Coast?", "acceptedAnswer": { "@type": "Answer", "text": "From $160/hr + GST for 2 movers and a truck, with fuel, blankets and trolleys included. We bill door-to-door. A one-off call-out fee from $75 + GST applies, based on distance." } },
             { "@type": "Question", "name": "What areas do you cover?", "acceptedAnswer": { "@type": "Answer", "text": "Gold Coast, Brisbane, Byron Bay and surrounds, including interstate Queensland–NSW relocations." } },
             { "@type": "Question", "name": "What's included in the hourly rate?", "acceptedAnswer": { "@type": "Answer", "text": "Two professional movers, a truck, fuel, moving blankets and trolleys. Fully insured up to $50k." } },
             { "@type": "Question", "name": "Are you insured?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — every move is covered by $50,000 transit insurance." } },
-            { "@type": "Question", "name": "How do I get a quote?", "acceptedAnswer": { "@type": "Answer", "text": "Fill in the online form in about 2 minutes and we send a written hourly rate. No phone calls, no spam." } },
+            { "@type": "Question", "name": "How do I get a quote?", "acceptedAnswer": { "@type": "Answer", "text": "Fill in the online form in about 2 minutes and your hourly rate and call-out fee appear on screen. No spam." } },
           ],
         }),
       },
@@ -49,8 +50,8 @@ const services = [
     id: "large",
     icon: Truck,
     title: "Larger Homes (6.5t Truck)",
-    desc: "3-bed, 4-bed and family homes. More space, fewer trips, one fixed hourly rate.",
-    price: "from $210/hr + GST",
+    desc: "3-bed, 4-bed and family homes. More space, fewer trips.",
+    price: "get your rate",
   },
   {
     id: "office",
@@ -77,8 +78,8 @@ const services = [
     id: "single",
     icon: Sofa,
     title: "Single-Item Delivery",
-    desc: "Sold a couch on Marketplace? We'll move it across town for less than brunch.",
-    price: "from $99",
+    desc: "Sold a couch on Marketplace? We'll move it across town, priced by distance.",
+    price: "get a quote",
   },
 ];
 
@@ -288,6 +289,7 @@ type ServiceId = typeof services[number]["id"];
 function BookingPanel() {
   const [selected, setSelected] = useState<ServiceId | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [estimate, setEstimate] = useState<Estimate | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -297,7 +299,7 @@ function BookingPanel() {
     setError(null);
     const fd = new FormData(e.currentTarget);
     try {
-      await createBooking({
+      const result = await createBooking({
         data: {
           service: selected!,
           origin: fd.get("origin") as string,
@@ -309,6 +311,7 @@ function BookingPanel() {
           email: fd.get("email") as string,
         },
       });
+      setEstimate(result.estimate);
       setSubmitted(true);
       const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
       if (w.fbq) w.fbq("track", "Lead");
@@ -342,13 +345,17 @@ function BookingPanel() {
         </div>
 
         {submitted ? (
-          <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
+          <div
+            role="status"
+            className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm"
+          >
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand text-brand-foreground">
               ✓
             </div>
             <h3 className="mt-3 text-lg font-bold text-primary">Request received</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              We'll text you a confirmed hourly rate within 15 minutes.
+            {estimate && <EstimateSummary estimate={estimate} />}
+            <p className="mt-4 text-sm text-muted-foreground">
+              We'll contact you to confirm availability and your final price before you book.
             </p>
           </div>
         ) : (
@@ -389,7 +396,7 @@ function BookingPanel() {
               {isLoading ? "Sending…" : "See my hourly rate →"}
             </button>
             <p className="text-center text-xs text-muted-foreground">
-              No phone calls. No spam. Just a written quote in your inbox.
+              No spam. Your price appears as soon as you submit.
             </p>
           </form>
         )}
@@ -437,6 +444,44 @@ function BookingPanel() {
   );
 }
 
+function EstimateSummary({ estimate }: { estimate: Estimate }) {
+  const { hourly, callOut } = estimate;
+  return (
+    <dl className="mx-auto mt-4 max-w-xs text-left text-sm">
+      <div className="flex justify-between gap-4 border-b border-border py-2">
+        <dt className="text-muted-foreground">Your rate</dt>
+        <dd className="text-right font-bold text-primary">
+          {hourly === null ? (
+            "Quoted for your job"
+          ) : (
+            <>
+              from {money(hourly)}/hr + GST
+              <span className="block text-xs font-normal text-muted-foreground">
+                {money(incGst(hourly))}/hr inc GST · 2 movers and truck
+              </span>
+            </>
+          )}
+        </dd>
+      </div>
+      <div className="flex justify-between gap-4 py-2">
+        <dt className="text-muted-foreground">Call-out fee</dt>
+        <dd className="text-right font-bold text-primary">
+          {callOut === null ? (
+            "To be confirmed (from $75 + GST)"
+          ) : (
+            <>
+              {money(callOut)} + GST
+              <span className="block text-xs font-normal text-muted-foreground">
+                {money(incGst(callOut))} inc GST · charged once
+              </span>
+            </>
+          )}
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
 function Field({ icon: Icon, label, name, type = "text", placeholder }: { icon: React.ComponentType<{ className?: string }>; label: string; name: string; type?: string; placeholder?: string }) {
   return (
     <label className="block">
@@ -476,9 +521,13 @@ function IndexPage() {
       <Header />
 
       <main className="mx-auto max-w-7xl px-6 py-10 lg:py-16">
-        <h1 className="mb-8 text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
           Gold Coast &amp; Brisbane Removalists — from $160/hr + GST
         </h1>
+        <p className="mb-8 mt-2 text-sm text-muted-foreground">
+          Plus a call-out fee from $75 + GST, based on distance. Fill in the form to see your
+          price.
+        </p>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
           {/* LEFT: Hero image with review badge */}
@@ -599,14 +648,14 @@ function IndexPage() {
               <p className="text-sm text-muted-foreground">
                 Local removalists across the Gold Coast — Mermaid Beach, Burleigh Heads,
                 Broadbeach, Surfers Paradise, Robina and surrounds. Studio to family-home
-                moves, 2 movers + truck from $160/hr + GST.
+                moves, 2 movers + truck from $160/hr + GST plus call-out fee.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
               <h3 className="mb-2 font-bold text-primary">Brisbane</h3>
               <p className="text-sm text-muted-foreground">
                 Trusted Brisbane removalists for homes and offices. Reliable, on-time crews
-                with door-to-door billing and no hidden fees.
+                with door-to-door billing.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
@@ -660,8 +709,8 @@ function IndexPage() {
             </h2>
           </div>
           <p className="max-w-2xl leading-relaxed text-muted-foreground">
-            GoMovers charges honest hourly rates — what you see is what you pay, with no
-            hidden fees or fuel levies. Every job includes 2 experienced movers, a truck,
+            GoMovers charges an honest hourly rate plus a call-out fee based on distance,
+            shown before you book. No fuel levies. Every job includes 2 experienced movers, a truck,
             fuel, blankets and trolleys. We're fully insured up to $50,000 and have earned
             4.9 stars from over 1,500 customers across Airtasker and Google.
           </p>
@@ -684,11 +733,11 @@ function IndexPage() {
           </div>
           <div className="flex max-w-2xl flex-col gap-3">
             {[
-              { q: "How much do removalists cost on the Gold Coast?", a: "From $160/hr + GST for 2 movers and a truck, with fuel, blankets and trolleys included. We bill door-to-door and confirm the final figure before we start." },
+              { q: "How much do removalists cost on the Gold Coast?", a: "From $160/hr + GST for 2 movers and a truck, with fuel, blankets and trolleys included. We bill door-to-door. A one-off call-out fee from $75 + GST applies, based on distance." },
               { q: "What areas do you cover?", a: "Gold Coast, Brisbane, Byron Bay and surrounds, including interstate Queensland–NSW relocations." },
               { q: "What's included in the hourly rate?", a: "Two professional movers, a truck, fuel, moving blankets and trolleys. Fully insured up to $50k." },
               { q: "Are you insured?", a: "Yes — every move is covered by $50,000 transit insurance." },
-              { q: "How do I get a quote?", a: "Fill in the online form in about 2 minutes and we send a written hourly rate. No phone calls, no spam." },
+              { q: "How do I get a quote?", a: "Fill in the online form in about 2 minutes and your hourly rate and call-out fee appear on screen. No spam." },
             ].map(({ q, a }) => (
               <details key={q} className="group rounded-2xl border border-border bg-card shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-semibold text-primary">

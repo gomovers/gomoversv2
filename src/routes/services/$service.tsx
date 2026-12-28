@@ -144,7 +144,7 @@ function ServicePage() {
           {[
             "Moving blankets, trolleys and straps",
             "$50,000 transit insurance",
-            "No call-out fee or fuel levy",
+            "No fuel levy",
             "Written quote before you book",
           ].map((i) => (
             <li key={i} className="flex items-start gap-2">

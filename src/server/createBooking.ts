@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { estimateFor, money } from "@/data/pricing";
 
 const schema = z.object({
   service: z.string().min(1),
@@ -43,6 +44,8 @@ export const createBooking = createServerFn({ method: "POST" })
 
     if (dbError) throw new Error("Could not save your booking. Please try again.");
 
+    const estimate = estimateFor(data);
+
     if (resendKey && notifyEmail) {
       const rows = [
         ["Service", data.service],
@@ -53,6 +56,8 @@ export const createBooking = createServerFn({ method: "POST" })
         ["Drop-off", data.destination],
         ["Move size", data.size],
         ["Preferred date", data.preferred_date],
+        ["Rate shown", estimate.hourly === null ? "Custom quote" : `${money(estimate.hourly)}/hr + GST`],
+        ["Call-out shown", estimate.callOut === null ? "To be confirmed" : `${money(estimate.callOut)} + GST`],
       ]
         .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;font-weight:600">${k}</td><td>${v}</td></tr>`)
         .join("");
@@ -72,5 +77,5 @@ export const createBooking = createServerFn({ method: "POST" })
       });
     }
 
-    return { ok: true as const };
+    return { ok: true as const, estimate };
   });

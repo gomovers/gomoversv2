@@ -27,12 +27,12 @@ export const SERVICES: Service[] = [
     name: "Gold Coast ↔ Brisbane",
     title: "Gold Coast to Brisbane Removalists — Hourly, Door-to-Door | GoMovers",
     description:
-      "Moving between the Gold Coast and Brisbane? 2 movers + truck from $160/hr + GST, door-to-door, fuel included. No fuel levy, no call-out fee. 4.9★ from 1,500+ reviews.",
+      "Moving between the Gold Coast and Brisbane? 2 movers + truck from $160/hr + GST, door-to-door, fuel included. No fuel levy, call-out fee by distance. 4.9★ from 1,500+ reviews.",
     h1: "Gold Coast to Brisbane removalists",
-    priceLine: "From $160/hr + GST · door-to-door · fuel included",
+    priceLine: "From $160/hr + GST · door-to-door · fuel included · plus call-out fee",
     intro: [
       "The Gold Coast–Brisbane corridor is where GoMovers works every day. We move people in both directions — Gold Coast to Brisbane, Brisbane to the Gold Coast — and everywhere in between: Logan, the Redlands, Coomera and Pimpama.",
-      "It's charged at the same hourly rate as a local move: from $160/hr + GST for two movers and a 4.5t truck, or $210/hr + GST for the 6.5t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy, no travel surcharge.",
+      "It's charged at the same hourly rate as a local move: from $160/hr + GST for two movers and a 4.5t truck, or $210/hr + GST for the 6.5t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy; a call-out fee applies, based on distance.",
     ],
     points: [
       {
@@ -65,7 +65,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Is there a fuel levy or travel fee?",
-        a: "No. Fuel is included in the hourly rate and there is no call-out fee or travel surcharge.",
+        a: "There is no fuel levy: fuel is included in the hourly rate. A one-off call-out fee applies based on distance, and we show it with your quote before you book.",
       },
       {
         q: "Do you move from Brisbane to the Gold Coast as well?",
@@ -80,10 +80,10 @@ export const SERVICES: Service[] = [
     description:
       "Cross-border removals between Queensland and northern NSW: Gold Coast and Brisbane to Tweed Heads, Kingscliff, Byron Bay and Ballina. From $160/hr + GST, fuel included.",
     h1: "Interstate removals between Queensland and northern NSW",
-    priceLine: "From $160/hr + GST · same rate across the border",
+    priceLine: "From $160/hr + GST · same rate across the border · plus call-out fee",
     intro: [
       "GoMovers moves people across the Queensland–New South Wales border every week: Gold Coast and Brisbane to Tweed Heads, Kingscliff, Byron Bay, Ballina and the Northern Rivers — and back again.",
-      "Crossing the border doesn't change the price. It's the same hourly rate — from $160/hr + GST for two movers and a truck — billed door-to-door, with fuel, blankets and trolleys included.",
+      "Crossing the border doesn't change the hourly rate. It's the same — from $160/hr + GST for two movers and a truck — billed door-to-door, with fuel, blankets and trolleys included. A call-out fee applies, based on distance.",
     ],
     points: [
       {
@@ -111,7 +111,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Is an interstate move more expensive per hour?",
-        a: "No. Moves into northern NSW use the same hourly rate as local moves, with fuel included.",
+        a: "No. Moves into northern NSW use the same hourly rate as local moves, with fuel included. The call-out fee depends on distance.",
       },
     ],
   },
@@ -207,13 +207,13 @@ export const SERVICES: Service[] = [
   {
     slug: "single-item-delivery",
     name: "Single-item delivery",
-    title: "Single Item Removals & Furniture Delivery from $99 | GoMovers",
+    title: "Single Item Removals & Furniture Delivery | GoMovers",
     description:
-      "Need one item moved? Couches, fridges, beds and Marketplace pickups on the Gold Coast and in Brisbane from $99. Blankets and straps included.",
+      "Need one item moved? Couches, fridges, beds and Marketplace pickups on the Gold Coast and in Brisbane, priced by distance. Blankets and straps included.",
     h1: "Single-item removals and furniture delivery",
-    priceLine: "From $99 + GST",
+    priceLine: "Priced by distance · quoted before you book",
     intro: [
-      "Bought a couch on Marketplace? Need a fridge, bed or dining table moved across town? GoMovers' single-item delivery starts from $99 — cheaper than hiring a trailer and a lot easier on your back.",
+      "Bought a couch on Marketplace? Need a fridge, bed or dining table moved across town? GoMovers' single-item delivery is priced by distance and a lot easier on your back than hiring a trailer.",
       "Our crew picks it up, wraps it, straps it in the truck and carries it inside at the other end. Available across the Gold Coast and Brisbane.",
     ],
     points: [
@@ -238,7 +238,7 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: "How much does it cost to move one item?",
-        a: "Single-item delivery starts from $99 + GST. The final price depends on the item, the distance and access such as stairs.",
+        a: "The price depends on the item, the distance and access such as stairs. Tell us both suburbs and we confirm the price before you book.",
       },
       {
         q: "Can you pick up something I bought on Facebook Marketplace?",

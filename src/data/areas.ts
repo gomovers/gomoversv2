@@ -63,7 +63,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "How much do removalists cost in Burleigh Heads?",
-        a: "GoMovers charges from $160/hr + GST ($176/hr inc GST) for two movers and a 4.5t truck, and from $210/hr + GST for a 6.5t truck. Fuel, blankets and trolleys are included and there is no call-out fee.",
+        a: "GoMovers charges from $160/hr + GST ($176/hr inc GST) for two movers and a 4.5t truck, and from $210/hr + GST for a 6.5t truck. Fuel, blankets and trolleys are included; a call-out fee from $75 + GST applies, based on distance.",
       },
       {
         q: "Can you move me out of a unit with no lift?",
@@ -82,7 +82,7 @@ export const AREAS: Area[] = [
     h1: "Removalists in Southport",
     intro: [
       "Southport is the Gold Coast's CBD, and it moves more than most suburbs — apartments near the Broadwater, rentals around Griffith University and Gold Coast University Hospital, and family homes in Labrador, Arundel and Parkwood.",
-      "GoMovers moves Southport homes and small offices from $160/hr + GST with two movers and a truck. Fuel, blankets and trolleys are included and you only pay door-to-door.",
+      "GoMovers moves Southport homes and small offices from $160/hr + GST with two movers and a truck. Fuel, blankets and trolleys are included, time is billed door-to-door and a call-out fee from $75 + GST applies, based on distance.",
     ],
     localNotes: [
       {
@@ -91,7 +91,7 @@ export const AREAS: Area[] = [
       },
       {
         title: "Student and hospital rentals",
-        body: "Rooms and small units near Griffith and the hospital are ideal for the 4.5t truck. Single items (a bed or a couch) can be done as a single-item delivery from $99.",
+        body: "Rooms and small units near Griffith and the hospital are ideal for the 4.5t truck. Single items (a bed or a couch) can be done as a single-item delivery, priced by distance.",
       },
       {
         title: "CBD traffic",
@@ -111,7 +111,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Can you move just one item in Southport?",
-        a: "Yes — single-item delivery starts from $99, for example a couch, fridge or bed across town.",
+        a: "Yes — a couch, fridge or bed across town, for example. Single-item delivery is priced by distance.",
       },
     ],
   },
@@ -155,7 +155,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Is there a charge for travelling to Robina?",
-        a: "No call-out fee. Billing is door-to-door: from arrival at your pickup address to finishing at the destination.",
+        a: "Yes, a $75 + GST call-out fee when both addresses are on the central or southern Gold Coast, and more if the other address is further away. Hourly billing is door-to-door: from arrival at your pickup address to finishing at the destination.",
       },
     ],
   },
@@ -346,7 +346,7 @@ export const AREAS: Area[] = [
     h1: "Removalists in Tweed Heads",
     intro: [
       "Tweed Heads and Coolangatta are twin towns split by the Queensland–New South Wales border, and plenty of our moves cross it — Gold Coast to Tweed, Tweed to Brisbane, and along the Tweed Coast to Kingscliff and Cabarita.",
-      "Cross-border moves are priced exactly the same as local ones: from $160/hr + GST for two movers and a truck, door-to-door, with fuel, blankets and trolleys included.",
+      "Cross-border moves use the same hourly rate as local ones: from $160/hr + GST for two movers and a truck, door-to-door, with fuel, blankets and trolleys included.",
     ],
     localNotes: [
       {
@@ -371,7 +371,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Do you charge extra to cross the border?",
-        a: "No. Cross-border moves use the same hourly rate — from $160/hr + GST — billed door-to-door, with fuel included.",
+        a: "No. Cross-border moves use the same hourly rate — from $160/hr + GST — billed door-to-door, with fuel included. As with any move, a call-out fee applies based on distance.",
       },
       {
         q: "Which time zone is my booking in?",
@@ -415,7 +415,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "How much do removalists cost in Brisbane?",
-        a: "GoMovers charges from $160/hr + GST ($176/hr inc GST) for two movers and a 4.5t truck, and from $210/hr + GST for a 6.5t truck. Fuel, blankets and trolleys are included, with no call-out fee or fuel levy.",
+        a: "GoMovers charges from $160/hr + GST ($176/hr inc GST) for two movers and a 4.5t truck, and from $210/hr + GST for a 6.5t truck. Fuel, blankets and trolleys are included, with no fuel levy. A call-out fee applies, based on distance.",
       },
       {
         q: "Do you cover the whole of Brisbane?",

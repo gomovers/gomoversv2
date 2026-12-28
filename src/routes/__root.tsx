@@ -142,13 +142,7 @@ const BUSINESS_SCHEMA = {
         "@type": "Offer",
         name: "Single-Item Delivery",
         description:
-          "One large item moved across town — for example a couch bought on Marketplace.",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: 99,
-          priceCurrency: "AUD",
-          valueAddedTaxIncluded: false,
-        },
+          "One large item moved across town — for example a couch bought on Marketplace. Priced by distance.",
         itemOffered: {
           "@type": "Service",
           name: "Single-item furniture delivery",
@@ -207,8 +201,13 @@ const BUSINESS_SCHEMA = {
     },
     {
       "@type": "PropertyValue",
-      name: "Hidden fees",
-      value: "None. No call-out fee, no fuel levy, no equipment charge, no weekend surcharge on standard hourly bookings.",
+      name: "Call-out fee",
+      value: "One-off fee based on distance from Mermaid Beach: AUD $75, $99, $129 or $239 + GST. Shown with the quote before booking.",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "Not charged",
+      value: "No fuel levy, no equipment charge, no weekend surcharge on standard hourly bookings.",
     },
     {
       "@type": "PropertyValue",

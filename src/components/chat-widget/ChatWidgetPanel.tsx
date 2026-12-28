@@ -1,3 +1,4 @@
+import { callOutFee, money } from "@/data/pricing";
 import { useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 import {
   X,
@@ -52,7 +53,8 @@ const GREETING =
 function formatPriceLine(quote: ChatLeadResponse["quote"]): string {
   if (!quote || quote.unit === "custom") return "a custom quote";
   if (quote.unit === "hour") return `from $${quote.rate}/hr + GST`;
-  return `from $${quote.rate}`;
+  // Single items are priced by distance, whatever flat figure the endpoint returns.
+  return "a price based on distance";
 }
 
 function declineMessage(reason: string | null): string {
@@ -192,7 +194,14 @@ export function ChatWidgetPanel({ onClose }: { onClose: () => void }) {
       const offHours = !isBusinessHours();
       const priceLine = formatPriceLine(result.quote);
       const service = result.quote?.service ?? "your move";
-      let msg = `Perfect. For a ${service} from ${form.origin_suburb} to ${form.destination_suburb}, you're looking at **${priceLine}** — 2 movers, truck, fuel, blankets and trolleys all included, fully insured to $50k. No hidden fees, no fuel levy. We're rated 4.9★ across 1,500+ reviews with 4,200+ moves done.`;
+      const fee = callOutFee(form.origin_suburb, form.destination_suburb);
+      const callOutLine =
+        result.quote?.unit === "hour"
+          ? fee === null
+            ? " There's also a one-off call-out fee from $75 + GST, based on distance — we'll confirm yours."
+            : ` There's also a one-off call-out fee of **${money(fee)} + GST** for your suburbs.`
+          : "";
+      let msg = `Perfect. For a ${service} from ${form.origin_suburb} to ${form.destination_suburb}, you're looking at **${priceLine}** — 2 movers, truck, fuel, blankets and trolleys all included, fully insured to $50k. No fuel levy.${callOutLine} We're rated 4.9★ across 1,500+ reviews with 4,200+ moves done.`;
       if (offHours) msg += " We're closed right now, but we'll get back to you first thing.";
       say(msg);
       trackChatLead();

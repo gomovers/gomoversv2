@@ -32,12 +32,12 @@ export const SERVICES: Service[] = [
     priceLine: "2 movers + truck · door-to-door · fuel included",
     intro: [
       "The Gold Coast–Brisbane corridor is where GoMovers works every day. We move people in both directions — Gold Coast to Brisbane, Brisbane to the Gold Coast — and everywhere in between: Logan, the Redlands, Coomera and Pimpama.",
-      "It's charged at the same hourly rate as a local move, with two movers and a 4.5t or 6.5t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy. The price also depends on the distance.",
+      "It's charged at the same hourly rate as a local move, with two movers and a 4.5t or 8.2t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy. The price also depends on the distance.",
     ],
     points: [
       {
         title: "One load, one trip",
-        body: "On a long run, a second trip is expensive. We match the truck to your home so everything goes in one load — the 6.5t truck for most 3- and 4-bedroom homes.",
+        body: "On a long run, a second trip is expensive. We match the truck to your home so everything goes in one load — the 8.2t truck for most 3- and 4-bedroom homes.",
       },
       {
         title: "Timed around the M1",

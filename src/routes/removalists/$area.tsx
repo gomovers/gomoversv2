@@ -131,7 +131,7 @@ function AreaPage() {
           <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
             {[
               "Two experienced movers",
-              "4.5t or 6.5t truck",
+              "4.5t or 8.2t truck",
               "Fuel — no fuel levy",
               "Moving blankets, trolleys and straps",
               "$50,000 transit insurance",

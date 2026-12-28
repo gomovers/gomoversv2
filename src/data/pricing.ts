@@ -127,11 +127,23 @@ export function callOutFee(origin: string, destination: string): number | null {
   return a && b ? Math.max(a.fee, b.fee) : null;
 }
 
+export const TRUCKS = [
+  { id: "small", name: "4.5 ton truck", volume: 21, hourly: RATE_LOCAL },
+  { id: "big", name: "8.2 ton truck", volume: 32, hourly: RATE_LARGE },
+] as const;
+
+/** 2 hours for studio to 2-bedroom moves inside the nearest zone, 3 hours otherwise. */
+export function minHoursFor(size: string, callOut: number | null): number {
+  const big = /^([3-9]|4\+)/.test(size.trim());
+  return !big && callOut === CALL_OUT_MIN ? 2 : 3;
+}
+
 export type Estimate = {
-  /** Hourly rate, or null when the job is quoted individually. */
-  hourly: number | null;
+  /** False when the job is quoted individually (offices, single items, packing, pianos). */
+  hourly: boolean;
   /** Call-out fee, or null when it still has to be confirmed. */
   callOut: number | null;
+  minHours: number;
 };
 
 export function estimateFor(input: {
@@ -141,8 +153,6 @@ export function estimateFor(input: {
   destination: string;
 }): Estimate {
   const callOut = callOutFee(input.origin, input.destination);
-  const quotedPerJob = !["local", "large"].includes(input.service) || input.size === "Office";
-  if (quotedPerJob) return { hourly: null, callOut };
-  const large = input.service === "large" || /^[34]/.test(input.size);
-  return { hourly: large ? RATE_LARGE : RATE_LOCAL, callOut };
+  const hourly = ["local", "large"].includes(input.service) && !/office/i.test(input.size);
+  return { hourly, callOut, minHours: minHoursFor(input.size, callOut) };
 }

@@ -9,7 +9,7 @@ import { GuideDownload } from "@/components/GuideDownload";
 import { ClientOnly } from "@/components/ClientOnly";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
-import { incGst, money, type Estimate } from "@/data/pricing";
+import { CALL_OUT_MIN, incGst, money, TRUCKS, type Estimate } from "@/data/pricing";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -49,7 +49,7 @@ const services = [
   {
     id: "large",
     icon: Truck,
-    title: "Larger Homes (6.5t Truck)",
+    title: "Larger Homes (8.2t Truck)",
     desc: "3-bed, 4-bed and family homes. More space, fewer trips.",
     price: "get your price",
   },
@@ -445,39 +445,41 @@ function BookingPanel() {
 }
 
 function EstimateSummary({ estimate }: { estimate: Estimate }) {
-  const { hourly, callOut } = estimate;
+  const { hourly, callOut, minHours } = estimate;
+  const rows: [string, string, string | null][] = [];
+  if (hourly) {
+    for (const t of TRUCKS) {
+      rows.push([
+        `${t.name} (${t.volume} m³)`,
+        `${money(t.hourly)}/hr + GST`,
+        `${money(incGst(t.hourly))}/hr inc GST · 2 movers`,
+      ]);
+    }
+    rows.push(
+      callOut === null
+        ? ["Call-out fee", "To be confirmed", `from ${money(CALL_OUT_MIN)} + GST`]
+        : ["Call-out fee", `${money(callOut)} + GST`, `${money(incGst(callOut))} inc GST · charged once`],
+    );
+    if (callOut !== null) rows.push(["Minimum", `${minHours} hours`, null]);
+  } else {
+    rows.push(["Your price", "Quoted for your job", "We'll send it to you before you book"]);
+  }
   return (
-    <dl className="mx-auto mt-4 max-w-xs text-left text-sm">
-      <div className="flex justify-between gap-4 border-b border-border py-2">
-        <dt className="text-muted-foreground">Your rate</dt>
-        <dd className="text-right font-bold text-primary">
-          {hourly === null ? (
-            "Quoted for your job"
-          ) : (
-            <>
-              from {money(hourly)}/hr + GST
-              <span className="block text-xs font-normal text-muted-foreground">
-                {money(incGst(hourly))}/hr inc GST · 2 movers and truck
-              </span>
-            </>
-          )}
-        </dd>
-      </div>
-      <div className="flex justify-between gap-4 py-2">
-        <dt className="text-muted-foreground">Call-out fee</dt>
-        <dd className="text-right font-bold text-primary">
-          {callOut === null ? (
-            "To be confirmed (from $75 + GST)"
-          ) : (
-            <>
-              {money(callOut)} + GST
-              <span className="block text-xs font-normal text-muted-foreground">
-                {money(incGst(callOut))} inc GST · charged once
-              </span>
-            </>
-          )}
-        </dd>
-      </div>
+    <dl className="mx-auto mt-4 max-w-sm text-left text-sm">
+      {rows.map(([label, value, note]) => (
+        <div
+          key={label}
+          className="flex justify-between gap-4 border-b border-border py-2 last:border-0"
+        >
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd className="text-right font-bold text-primary">
+            {value}
+            {note && (
+              <span className="block text-xs font-normal text-muted-foreground">{note}</span>
+            )}
+          </dd>
+        </div>
+      ))}
     </dl>
   );
 }

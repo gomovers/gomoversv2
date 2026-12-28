@@ -56,7 +56,7 @@ export const createBooking = createServerFn({ method: "POST" })
         ["Drop-off", data.destination],
         ["Move size", data.size],
         ["Preferred date", data.preferred_date],
-        ["Rate shown", estimate.hourly === null ? "Custom quote" : `${money(estimate.hourly)}/hr + GST`],
+        ["Price shown", estimate.hourly ? `Both trucks, minimum ${estimate.minHours} hours` : "Custom quote"],
         ["Call-out shown", estimate.callOut === null ? "To be confirmed" : `${money(estimate.callOut)} + GST`],
       ]
         .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;font-weight:600">${k}</td><td>${v}</td></tr>`)

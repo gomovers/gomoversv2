@@ -107,7 +107,7 @@ const BUSINESS_SCHEMA = {
       },
       {
         "@type": "Offer",
-        name: "Larger Homes (6.5t truck)",
+        name: "Larger Homes (8.2t truck)",
         description:
           "3-bedroom, 4-bedroom and family homes. More space means fewer trips. Includes 2 movers, the truck, fuel, blankets and trolleys.",
         itemOffered: {

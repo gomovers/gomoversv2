@@ -38,7 +38,7 @@ export const AREAS: Area[] = [
     h1: "Removalists in Burleigh Heads",
     intro: [
       "GoMovers is based in Mermaid Beach, a few minutes up the Gold Coast Highway from Burleigh Heads, so Burleigh moves are home turf for our crews. We move studio units near the beachfront, family homes in Burleigh Waters and West Burleigh, and everything in between.",
-      "You get two movers and a 4.5t truck, or the 6.5t truck for larger homes, at an hourly rate. Fuel, blankets and trolleys are included, and billing is door-to-door.",
+      "You get two movers and a 4.5t truck, or the 8.2t truck for larger homes, at an hourly rate. Fuel, blankets and trolleys are included, and billing is door-to-door.",
     ],
     localNotes: [
       {
@@ -51,7 +51,7 @@ export const AREAS: Area[] = [
       },
       {
         title: "Burleigh Waters and canal homes",
-        body: "Larger family homes in Burleigh Waters usually suit the 6.5t truck, so everything goes in one trip rather than two.",
+        body: "Larger family homes in Burleigh Waters usually suit the 8.2t truck, so everything goes in one trip rather than two.",
       },
     ],
     suburbs: ["Burleigh Heads", "Burleigh Waters", "West Burleigh", "Miami", "Palm Beach", "Varsity Lakes", "Tallebudgera"],
@@ -122,16 +122,16 @@ export const AREAS: Area[] = [
     state: "QLD",
     title: "Robina Removalists | GoMovers",
     description:
-      "Removalists in Robina, Varsity Lakes, Mudgeeraba and Merrimac. Family homes and townhouses, 4.5t and 6.5t trucks. Fuel included.",
+      "Removalists in Robina, Varsity Lakes, Mudgeeraba and Merrimac. Family homes and townhouses, 4.5t and 8.2t trucks. Fuel included.",
     h1: "Removalists in Robina",
     intro: [
       "Robina and its neighbours — Varsity Lakes, Mudgeeraba, Merrimac and Clear Island Waters — are mostly family homes and townhouses, which means more furniture, more boxes and usually the bigger truck.",
-      "GoMovers moves Robina homes with two movers and a 4.5t truck, or the 6.5t truck for 3- and 4-bedroom homes. Fuel, blankets and trolleys are always included.",
+      "GoMovers moves Robina homes with two movers and a 4.5t truck, or the 8.2t truck for 3- and 4-bedroom homes. Fuel, blankets and trolleys are always included.",
     ],
     localNotes: [
       {
         title: "Family homes = one trip, not two",
-        body: "A 3- or 4-bedroom Robina home generally fits in the 6.5t truck in a single load. A smaller truck that needs two trips often ends up costing more in hours.",
+        body: "A 3- or 4-bedroom Robina home generally fits in the 8.2t truck in a single load. A smaller truck that needs two trips often ends up costing more in hours.",
       },
       {
         title: "Townhouse complexes",
@@ -151,7 +151,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Which truck do I need for a 4-bedroom house in Robina?",
-        a: "Usually the 6.5t truck. It carries a typical family home in one load, which saves the extra hours of a second trip.",
+        a: "Usually the 8.2t truck. It carries a typical family home in one load, which saves the extra hours of a second trip.",
       },
       {
         q: "Is there a charge for travelling to Robina?",
@@ -214,7 +214,7 @@ export const AREAS: Area[] = [
     h1: "Removalists in Broadbeach",
     intro: [
       "Broadbeach sits right next to our base in Mermaid Beach. We move apartments along the beachfront and around Pacific Fair, and canal homes in Broadbeach Waters and Mermaid Waters.",
-      "Two movers and a 4.5t truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys included, door-to-door billing.",
+      "Two movers and a 4.5t truck, or the 8.2t truck for larger homes. Fuel, blankets and trolleys included, door-to-door billing.",
     ],
     localNotes: [
       {
@@ -223,7 +223,7 @@ export const AREAS: Area[] = [
       },
       {
         title: "Canal homes",
-        body: "Broadbeach Waters and Mermaid Waters homes are often large, single-level and full of furniture — a good fit for the 6.5t truck in one load.",
+        body: "Broadbeach Waters and Mermaid Waters homes are often large, single-level and full of furniture — a good fit for the 8.2t truck in one load.",
       },
       {
         title: "Event weekends",
@@ -267,7 +267,7 @@ export const AREAS: Area[] = [
       },
       {
         title: "Family homes",
-        body: "Most homes in the estates are 3–4 bedrooms, which usually suits the 6.5t truck in a single load.",
+        body: "Most homes in the estates are 3–4 bedrooms, which usually suits the 8.2t truck in a single load.",
       },
       {
         title: "M1 timing",
@@ -302,7 +302,7 @@ export const AREAS: Area[] = [
     h1: "Removalists in Nerang and the hinterland",
     intro: [
       "Nerang is the gateway to the Gold Coast hinterland. Moves here range from standard family homes in Highland Park and Pacific Pines to acreage properties towards Gilston and Advancetown with long, steep driveways.",
-      "GoMovers moves Nerang homes with two movers and a truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys are included.",
+      "GoMovers moves Nerang homes with two movers and a truck, or the 8.2t truck for larger homes. Fuel, blankets and trolleys are included.",
     ],
     localNotes: [
       {
@@ -390,7 +390,7 @@ export const AREAS: Area[] = [
     h1: "Removalists in Brisbane",
     intro: [
       "GoMovers moves homes and offices across Brisbane — inner-city apartments in New Farm, West End and South Brisbane, Queenslanders on stumps in the older suburbs, and family homes from the northside to the bayside. We also do a lot of moves between Brisbane and the Gold Coast.",
-      "Two movers and a 4.5t truck, or the 6.5t truck. Fuel, blankets and trolleys are included and billing is door-to-door, with the final figure confirmed before we start.",
+      "Two movers and a 4.5t truck, or the 8.2t truck. Fuel, blankets and trolleys are included and billing is door-to-door, with the final figure confirmed before we start.",
     ],
     localNotes: [
       {
@@ -434,12 +434,12 @@ export const AREAS: Area[] = [
     h1: "Removalists in Logan",
     intro: [
       "Logan sits right in the middle of the Brisbane–Gold Coast corridor we work every day. We move homes in Springwood, Shailer Park, Loganholme, Beenleigh, Browns Plains and across the city.",
-      "Two movers and a 4.5t truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys are included, and billing is door-to-door.",
+      "Two movers and a 4.5t truck, or the 8.2t truck for larger homes. Fuel, blankets and trolleys are included, and billing is door-to-door.",
     ],
     localNotes: [
       {
         title: "Family homes on bigger blocks",
-        body: "Many Logan homes are 3–4 bedrooms with a garage and shed. The 6.5t truck usually does it in one trip.",
+        body: "Many Logan homes are 3–4 bedrooms with a garage and shed. The 8.2t truck usually does it in one trip.",
       },
       {
         title: "Central to both cities",
@@ -478,12 +478,12 @@ export const AREAS: Area[] = [
     h1: "Removalists in the Redlands",
     intro: [
       "We move homes across mainland Redland City — Cleveland, Capalaba, Alexandra Hills, Wellington Point, Thornlands, Victoria Point and Redland Bay. Plenty of our Redlands moves are to or from Brisbane and the Gold Coast.",
-      "Two movers and a 4.5t truck, or the 6.5t truck for larger homes. Fuel, blankets and trolleys included, billed door-to-door.",
+      "Two movers and a 4.5t truck, or the 8.2t truck for larger homes. Fuel, blankets and trolleys included, billed door-to-door.",
     ],
     localNotes: [
       {
         title: "Bayside family homes",
-        body: "Larger homes around Thornlands, Victoria Point and Redland Bay usually suit the 6.5t truck in one load.",
+        body: "Larger homes around Thornlands, Victoria Point and Redland Bay usually suit the 8.2t truck in one load.",
       },
       {
         title: "Mainland only",

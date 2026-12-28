@@ -21,7 +21,7 @@ const RATE_CARD = [
   {
     service: "Larger Homes — 6.5t truck",
     suits: "3-bedroom, 4-bedroom and family homes",
-    exGst: 215,
+    exGst: 210,
     unit: "per hour",
   },
   {
@@ -67,11 +67,11 @@ const NOT_CHARGED = [
 const PRICING_FAQ = [
   {
     q: "How much do removalists cost per hour on the Gold Coast?",
-    a: "GoMovers charges from $160/hr + GST ($176/hr including GST) for two movers and a 4.5t truck, and from $215/hr + GST ($236.50/hr including GST) for a 6.5t truck for larger homes. Fuel, blankets and trolleys are included in that rate — they are not added to the invoice afterwards.",
+    a: "GoMovers charges from $160/hr + GST ($176/hr including GST) for two movers and a 4.5t truck, and from $210/hr + GST ($231/hr including GST) for a 6.5t truck for larger homes. Fuel, blankets and trolleys are included in that rate — they are not added to the invoice afterwards.",
   },
   {
     q: "Is GST included in the advertised rate?",
-    a: "No. GoMovers advertises rates excluding GST, which is standard for Australian removalists. Add 10% for the GST-inclusive figure: $160/hr + GST is $176/hr, and $215/hr + GST is $236.50/hr.",
+    a: "No. GoMovers advertises rates excluding GST, which is standard for Australian removalists. Add 10% for the GST-inclusive figure: $160/hr + GST is $176/hr, and $210/hr + GST is $231/hr.",
   },
   {
     q: "What is included in the hourly rate?",
@@ -104,7 +104,7 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "GoMovers rate card: local moves from $160/hr + GST ($176/hr inc GST), larger homes from $215/hr + GST, single items from $99. Two movers, truck, fuel, blankets and trolleys included. No hidden fees.",
+          "GoMovers rate card: local moves from $160/hr + GST ($176/hr inc GST), larger homes from $210/hr + GST, single items from $99. Two movers, truck, fuel, blankets and trolleys included. No hidden fees.",
       },
       {
         property: "og:title",
@@ -143,7 +143,7 @@ export const Route = createFileRoute("/pricing")({
           description:
             "Hourly removalist rates for the Gold Coast, Brisbane and Byron Bay. All figures exclude GST unless stated.",
           minPrice: 160,
-          maxPrice: 215,
+          maxPrice: 210,
           priceCurrency: "AUD",
           valueAddedTaxIncluded: false,
         }),
@@ -210,8 +210,8 @@ function PricingPage() {
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           GoMovers charges <strong className="text-primary">from $160 per hour + GST</strong>{" "}
           ({money(incGst(160))}/hr including GST) for two movers and a 4.5t truck, and{" "}
-          <strong className="text-primary">from $215 per hour + GST</strong> (
-          {money(incGst(215))}/hr including GST) for a 6.5t truck for larger homes.
+          <strong className="text-primary">from $210 per hour + GST</strong> (
+          {money(incGst(210))}/hr including GST) for a 6.5t truck for larger homes.
           Single items start at {money(99)}. Fuel, moving blankets and trolleys are
           included in the hourly rate — they are never added to the invoice afterwards.
           Billing is door-to-door and the final figure is confirmed before the crew

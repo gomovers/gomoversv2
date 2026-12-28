@@ -20,7 +20,7 @@ in Gmail and hits send.
 | Service id | Name | Base rate |
 |-----------|------|-----------|
 | local   | Local Move (4.5t truck) - studio/1-bed/2-bed | from $160/hr + GST |
-| large   | Larger Homes (6.5t truck) - 3-bed/4-bed/family | from $215/hr + GST |
+| large   | Larger Homes (6.5t truck) - 3-bed/4-bed/family | from $210/hr + GST |
 | office  | Office & Commercial | custom quote (no fixed rate - flag for owner) |
 | packing | Packing service | add-on, quote separately |
 | piano   | Piano & Antiques | specialist, flag for owner |

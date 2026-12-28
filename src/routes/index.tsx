@@ -50,7 +50,7 @@ const services = [
     icon: Truck,
     title: "Larger Homes (6.5t Truck)",
     desc: "3-bed, 4-bed and family homes. More space, fewer trips, one fixed hourly rate.",
-    price: "from $215/hr + GST",
+    price: "from $210/hr + GST",
   },
   {
     id: "office",

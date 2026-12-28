@@ -32,7 +32,7 @@ export const SERVICES: Service[] = [
     priceLine: "From $160/hr + GST · door-to-door · fuel included",
     intro: [
       "The Gold Coast–Brisbane corridor is where GoMovers works every day. We move people in both directions — Gold Coast to Brisbane, Brisbane to the Gold Coast — and everywhere in between: Logan, the Redlands, Coomera and Pimpama.",
-      "It's charged at the same hourly rate as a local move: from $160/hr + GST for two movers and a 4.5t truck, or $215/hr + GST for the 6.5t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy, no travel surcharge.",
+      "It's charged at the same hourly rate as a local move: from $160/hr + GST for two movers and a 4.5t truck, or $210/hr + GST for the 6.5t truck. The clock runs door-to-door, from arrival at your pickup to finishing at your new home. No fuel levy, no travel surcharge.",
     ],
     points: [
       {
@@ -61,7 +61,7 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: "How much does it cost to move from the Gold Coast to Brisbane?",
-        a: "GoMovers charges from $160/hr + GST for two movers and a 4.5t truck, or from $215/hr + GST for the 6.5t truck, billed door-to-door. The total depends on the volume, access (stairs, lifts) and traffic. Request a quote for a written estimate of the hours.",
+        a: "GoMovers charges from $160/hr + GST for two movers and a 4.5t truck, or from $210/hr + GST for the 6.5t truck, billed door-to-door. The total depends on the volume, access (stairs, lifts) and traffic. Request a quote for a written estimate of the hours.",
       },
       {
         q: "Is there a fuel levy or travel fee?",

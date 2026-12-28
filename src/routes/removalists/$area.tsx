@@ -143,7 +143,7 @@ function AreaPage() {
           <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
             {[
               "Two experienced movers",
-              "4.5t truck from $160/hr + GST, or 6.5t from $215/hr + GST",
+              "4.5t truck from $160/hr + GST, or 6.5t from $210/hr + GST",
               "Fuel — no fuel levy",
               "Moving blankets, trolleys and straps",
               "$50,000 transit insurance",

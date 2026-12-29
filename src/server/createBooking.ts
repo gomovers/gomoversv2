@@ -3,6 +3,7 @@ import { env } from "cloudflare:workers";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { estimateFor, money } from "@/data/pricing";
+import { auMobile, MOBILE_ERROR } from "@/lib/phone";
 
 const schema = z.object({
   service: z.string().min(1),
@@ -20,6 +21,8 @@ export type BookingInput = z.infer<typeof schema>;
 export const createBooking = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
+    const phone = auMobile(data.phone);
+    if (!phone) throw new Error(MOBILE_ERROR);
     const supabaseUrl = env.SUPABASE_URL ?? process.env.SUPABASE_URL;
     const supabaseKey = env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
     const resendKey = env.RESEND_API_KEY ?? process.env.RESEND_API_KEY;
@@ -38,7 +41,7 @@ export const createBooking = createServerFn({ method: "POST" })
       size: data.size,
       preferred_date: data.preferred_date,
       name: data.name,
-      phone: data.phone,
+      phone,
       email: data.email,
     }]);
 
@@ -51,7 +54,7 @@ export const createBooking = createServerFn({ method: "POST" })
         ["Service", data.service],
         ["Name", data.name],
         ["Email", data.email],
-        ["Phone", data.phone],
+        ["Phone", phone],
         ["Pick-up", data.origin],
         ["Drop-off", data.destination],
         ["Move size", data.size],

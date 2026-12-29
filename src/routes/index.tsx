@@ -4,6 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import heroMover from "@/assets/hero-mover.jpg";
 import logoFinal from "@/assets/logo_final.png";
 import { Truck, Home, Building2, Package, Piano, Sofa, Shield, Star, Phone, ArrowLeft, Calendar, MapPin, User, Mail, ChevronLeft, ChevronRight, Instagram, Facebook } from "lucide-react";
+import { checkMobile } from "@/lib/phone";
 import { createBooking } from "@/server/createBooking";
 import { GuideDownload } from "@/components/GuideDownload";
 import { ClientOnly } from "@/components/ClientOnly";
@@ -380,7 +381,7 @@ function BookingPanel() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field icon={User} label="Your name" name="name" placeholder="Full name" />
-              <Field icon={Phone} label="Phone" name="phone" type="tel" placeholder="04xx xxx xxx" />
+              <Field icon={Phone} label="Mobile" name="phone" type="tel" placeholder="04xx xxx xxx" autoComplete="tel" onChange={checkMobile} />
             </div>
 
             <Field icon={Mail} label="Email" name="email" type="email" placeholder="you@example.com" />
@@ -486,7 +487,7 @@ function EstimateSummary({ estimate }: { estimate: Estimate }) {
   );
 }
 
-function Field({ icon: Icon, label, name, type = "text", placeholder }: { icon: React.ComponentType<{ className?: string }>; label: string; name: string; type?: string; placeholder?: string }) {
+function Field({ icon: Icon, label, name, type = "text", placeholder, autoComplete, onChange }: { icon: React.ComponentType<{ className?: string }>; label: string; name: string; type?: string; placeholder?: string; autoComplete?: string; onChange?: React.ChangeEventHandler<HTMLInputElement> }) {
   return (
     <label className="block">
       <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
@@ -497,6 +498,8 @@ function Field({ icon: Icon, label, name, type = "text", placeholder }: { icon: 
           type={type}
           required
           placeholder={placeholder}
+          autoComplete={autoComplete}
+          onChange={onChange}
           className="w-full bg-transparent text-sm text-primary outline-none placeholder:text-muted-foreground"
         />
       </div>

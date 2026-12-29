@@ -8,6 +8,7 @@ import {
   type BookingView,
   type TruckId,
 } from "@/server/onlineBooking";
+import { auMobile, checkMobile, MOBILE_ERROR } from "@/lib/phone";
 
 // Private page: each customer gets their own link by SMS. Prices are shown here because the
 // customer has already sent the quote form.
@@ -41,6 +42,7 @@ const timeText = (t: string) => {
 const ERRORS: Record<string, string> = {
   taken: "Sorry, that time was just taken. Please pick another one.",
   address: "Please write both full addresses, with street and number.",
+  phone: MOBILE_ERROR,
   terms: "Please accept the deposit conditions to continue.",
   choose: "Please choose a truck, a day and a start time.",
   payment: "The payment page did not open. Nothing was charged. Please try again.",
@@ -246,6 +248,8 @@ function Booking({ v }: { v: BookingView }) {
           start,
           pickup: String(f.get("pickup") ?? ""),
           dropoff: String(f.get("dropoff") ?? ""),
+          // Left empty = keep the mobile we already have.
+          phone: f.get("phone") ? (auMobile(String(f.get("phone"))) ?? "invalid") : undefined,
           access: String(f.get("access") ?? ""),
           items: String(f.get("items") ?? ""),
           terms: f.get("terms") === "on",
@@ -413,6 +417,29 @@ function Booking({ v }: { v: BookingView }) {
 
         <fieldset className="flex flex-col gap-4">
           <legend className="mb-3 text-lg font-bold text-primary">Your move</legend>
+          <Field
+            id="phone"
+            label={v.phoneEnd ? "Use a different mobile (optional)" : "Your mobile"}
+          >
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              required={!v.phoneEnd}
+              maxLength={30}
+              autoComplete="tel"
+              enterKeyHint="next"
+              placeholder="04xx xxx xxx"
+              aria-describedby="phone-note"
+              onChange={checkMobile}
+              className={input}
+            />
+            <p id="phone-note" className="text-sm text-muted-foreground">
+              {v.phoneEnd
+                ? `We text your confirmation to your mobile ending in ${v.phoneEnd}.`
+                : "We text your confirmation here."}
+            </p>
+          </Field>
           <Field id="pickup" label="Pick-up address">
             <input
               id="pickup"

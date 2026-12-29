@@ -18,6 +18,7 @@ import {
   type HomeSize,
   type ChatLeadResponse,
 } from "./submitLead";
+import { auMobile, checkMobile } from "@/lib/phone";
 
 type Step =
   | "origin"
@@ -460,8 +461,9 @@ function ContactStep({
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (!name.trim() || !phone.trim()) return;
-        onSubmit(name.trim(), phone.trim(), email.trim());
+        const mobile = auMobile(phone);
+        if (!name.trim() || !mobile) return;
+        onSubmit(name.trim(), mobile, email.trim());
       }}
       className="flex flex-col gap-2"
     >
@@ -494,8 +496,13 @@ function ContactStep({
         <PhoneIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
         <input
           type="tel"
+          required
+          autoComplete="tel"
           value={phone}
-          onChange={(e) => setPhone(e.target.value)}
+          onChange={(e) => {
+            checkMobile(e);
+            setPhone(e.target.value);
+          }}
           placeholder="04xx xxx xxx"
           aria-label="Mobile number"
           className="w-full bg-transparent text-sm text-primary outline-none placeholder:text-muted-foreground"

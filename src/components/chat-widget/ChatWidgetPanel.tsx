@@ -1,6 +1,7 @@
 import { DateField } from "@/components/DateField";
 import { closedDays, type ClosedDays } from "@/server/onlineBooking";
 import { callOutFee, money } from "@/data/pricing";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 import {
   X,
@@ -296,7 +297,7 @@ export function ChatWidgetPanel({ onClose }: { onClose: () => void }) {
         {step === "submitting" && (
           <p className="text-center text-xs text-muted-foreground">Getting your rate…</p>
         )}
-        {step === "result" && result && <ResultActions result={result} />}
+        {step === "result" && result && <ResultActions result={result} onClose={onClose} />}
       </div>
     </div>
   );
@@ -551,30 +552,52 @@ function ContactStep({
   );
 }
 
-function ResultActions({ result }: { result: ChatLeadResponse }) {
+function ResultActions({ result, onClose }: { result: ChatLeadResponse; onClose: () => void }) {
   const qualified = result.in_service_area && !result.disqualified_reason;
   if (!qualified) return null;
 
   return (
     <div className="flex flex-col gap-2">
+      {result.book && (
+        <>
+          <Link
+            to="/book/$token"
+            params={{ token: result.book.token }}
+            onClick={() => {
+              trackChatStep("book_click");
+              onClose();
+            }}
+            className="rounded-xl bg-brand px-4 py-2.5 text-center text-sm font-bold text-brand-foreground shadow-sm transition hover:opacity-90"
+          >
+            Choose your time and book →
+          </Link>
+          <p className="text-center text-[11px] leading-snug text-muted-foreground">
+            {money(result.book.deposit)} deposit locks it in and comes off your final bill.
+          </p>
+        </>
+      )}
       {result.whatsapp_url && (
         <a
           href={result.whatsapp_url}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackChatStep("whatsapp_click")}
-          className="rounded-xl bg-brand px-4 py-2.5 text-center text-sm font-bold text-brand-foreground shadow-sm transition hover:opacity-90"
+          className={`rounded-xl px-4 py-2.5 text-center text-sm font-bold transition ${
+            result.book
+              ? "border border-border text-primary hover:border-brand"
+              : "bg-brand text-brand-foreground shadow-sm hover:opacity-90"
+          }`}
         >
           Continue on WhatsApp
         </a>
       )}
-      <a
+      {!result.book && <a
         href="/#quote-form"
         onClick={() => trackChatStep("written_quote_click")}
         className="rounded-xl border border-border px-4 py-2.5 text-center text-sm font-bold text-primary transition hover:border-brand"
       >
         Written quote in 2 min
-      </a>
+      </a>}
     </div>
   );
 }

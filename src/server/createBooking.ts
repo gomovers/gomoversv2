@@ -16,14 +16,17 @@ const schema = z.object({
   preferred_date: z.string().min(1),
   name: z.string().min(1, "Name is required"),
   phone: z.string().min(1),
-  email: z.string().email("Valid email required"),
+  // The chat does not insist on an email; the booking page asks for it before paying.
+  email: z.string().email("Valid email required").or(z.literal("")),
+  from: z.enum(["form", "chat"]).default("form"),
 });
 
-export type BookingInput = z.infer<typeof schema>;
+export type BookingInput = z.input<typeof schema>;
 
 export const createBooking = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
+    if (data.from === "form" && !data.email) throw new Error("Valid email required");
     const phone = auMobile(data.phone);
     if (!phone) throw new Error(MOBILE_ERROR);
     // Only the suburb goes to origin/destination: prices, SMS and other customers' booking
@@ -32,6 +35,10 @@ export const createBooking = createServerFn({ method: "POST" })
     const destination = suburbOf(data.destination);
     if (!origin || !destination) throw new Error(SUBURB_ERROR);
     const full = origin !== data.origin.trim() || destination !== data.destination.trim();
+    const notes = [
+      ...(data.from === "chat" ? ["From the website chat"] : []),
+      ...(full ? [`Pick-up: ${data.origin.trim()}`, `Drop-off: ${data.destination.trim()}`] : []),
+    ].join("\n");
     const supabaseUrl = env.SUPABASE_URL ?? process.env.SUPABASE_URL;
     const supabaseKey = env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
     const resendKey = env.RESEND_API_KEY ?? process.env.RESEND_API_KEY;
@@ -50,12 +57,12 @@ export const createBooking = createServerFn({ method: "POST" })
       service: data.service,
       origin,
       destination,
-      ...(full ? { notes: `Pick-up: ${data.origin.trim()}\nDrop-off: ${data.destination.trim()}` } : {}),
+      ...(notes ? { notes } : {}),
       size: data.size,
       preferred_date: data.preferred_date,
       name: data.name,
       phone,
-      email: data.email,
+      email: data.email || null,
     }]);
 
     if (dbError) console.log("lead not saved", dbError.code, dbError.message);
@@ -66,8 +73,9 @@ export const createBooking = createServerFn({ method: "POST" })
     if (resendKey && notifyEmail) {
       const rows = [
         ["Service", data.service],
+        ["Came from", data.from === "chat" ? "Website chat" : "Quote form"],
         ["Name", data.name],
-        ["Email", data.email],
+        ["Email", data.email || "-"],
         ["Phone", phone],
         ["Pick-up", data.origin],
         ["Drop-off", data.destination],

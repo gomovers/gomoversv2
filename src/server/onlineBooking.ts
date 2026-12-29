@@ -20,9 +20,10 @@ const schema = z.object({
 export type TruckId = "small" | "big";
 type Slot = { date: string; start: string };
 type Offer = {
-  callOut: number;
+  /** Net amounts: the page always says "+ GST". */
+  callOutNet: number;
   minHours: number;
-  trucks: { id: TruckId; name: string; volume: number; hourly: number; minTotal: number }[];
+  trucks: { id: TruckId; name: string; volume: number; net: number; minNet: number }[];
 };
 export type BookingView = {
   test: boolean;

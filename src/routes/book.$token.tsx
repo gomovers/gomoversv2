@@ -301,16 +301,16 @@ function Booking({ v }: { v: BookingView }) {
                     {x.volume} m³, two movers
                   </span>
                   <span className="mt-2 block text-xl font-extrabold tabular-nums text-primary">
-                    {money(x.hourly)}
-                    <span className="text-sm font-semibold"> per hour</span>
+                    {money(x.net)}
+                    <span className="text-sm font-semibold"> per hour + GST</span>
                   </span>
                 </span>
               </label>
             ))}
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Minimum {offer.minHours} hours plus a {money(offer.callOut)} call-out, so from{" "}
-            <strong className="text-primary">{money(t.minTotal)}</strong> in total. GST included.
+            Minimum {offer.minHours} hours plus a {money(offer.callOutNet)} call-out, so from{" "}
+            <strong className="text-primary">{money(t.minNet)} + GST</strong> in total.
           </p>
           {isHoliday && (
             <p className="mt-1 text-sm font-semibold text-primary">
@@ -610,7 +610,7 @@ function AnotherTime({ v, token }: { v: BookingView; token: string }) {
         <p role="status" className="text-sm font-semibold text-primary empty:hidden">
           {v.holidays?.includes(day) &&
             v.holidayOffer &&
-            `${dayText(day)} is a public holiday. The hourly rate is ${v.holidayPct}% more: ${v.holidayOffer.trucks.map((t) => `${money(t.hourly)} for the ${t.name}`).join(", ")}. GST included.`}
+            `${dayText(day)} is a public holiday. The hourly rate is ${v.holidayPct}% more: ${v.holidayOffer.trucks.map((t) => `${money(t.net)} + GST for the ${t.name}`).join(", ")}.`}
         </p>
         <Field id="ask-message" label="Anything we should know (optional)">
           <input

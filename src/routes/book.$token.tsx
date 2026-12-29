@@ -317,7 +317,10 @@ function Booking({ v }: { v: BookingView }) {
           <legend className="text-lg font-bold text-primary">Day</legend>
           {near && !wished && (
             <p className="mt-1 text-sm text-muted-foreground">
-              {dayText(near)} is not available online. These are the closest days.
+              {v.holiday
+                ? `${dayText(near)} is a public holiday, so our team has to confirm it.`
+                : `${dayText(near)} is not open for online booking.`}{" "}
+              Ask us for it under “Need another time?” below, or pick one of the closest days.
             </p>
           )}
           {wished && truck === "big" && !wished.big.length && (

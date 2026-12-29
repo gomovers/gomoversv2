@@ -38,7 +38,8 @@ export type BookingView = {
   held?: (Slot & { truck: TruckId; until: string }) | null;
   details?: { pickup?: string; dropoff?: string; access?: string; items?: string };
   approved?: (Slot & { small: boolean; big: boolean }) | null;
-  asked?: (Slot & { yes: boolean }) | null;
+  asked?: Slot | null;
+  holiday?: boolean;
   recent?: { suburb: string; at: string }[];
 };
 export type BookingReply = { view?: BookingView; url?: string; error?: string };

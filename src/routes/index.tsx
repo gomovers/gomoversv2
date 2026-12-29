@@ -7,6 +7,7 @@ import { Truck, Home, Building2, Package, Piano, Sofa, Shield, Star, Phone, Arro
 import { createBooking } from "@/server/createBooking";
 import { GuideDownload } from "@/components/GuideDownload";
 import { ClientOnly } from "@/components/ClientOnly";
+import { num, rating, roundedTotal, total, useReviews } from "@/lib/reviews";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
 import { CALL_OUT_MIN, incGst, money, TRUCKS, type Estimate } from "@/data/pricing";
@@ -154,6 +155,7 @@ function Header() {
 }
 
 function SocialProofBadges() {
+  const reviews = useReviews();
   return (
     <div className="mt-10 hidden flex-wrap items-center justify-center gap-4 lg:flex">
       <a
@@ -163,8 +165,8 @@ function SocialProofBadges() {
         className="flex items-center gap-2 rounded-2xl border border-brand bg-card px-5 py-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
       >
         <Star className="h-5 w-5 fill-current text-brand" />
-        <span className="text-sm font-bold text-primary">4.9 on Airtasker</span>
-        <span className="text-sm text-muted-foreground">· 1,522 reviews</span>
+        <span className="text-sm font-bold text-primary">{reviews.airtasker.rating.toFixed(1)} on Airtasker</span>
+        <span className="text-sm text-muted-foreground">· {num(reviews.airtasker.count)} reviews</span>
       </a>
       <a
         href="https://maps.app.goo.gl/FZpwTAAiWAGw77gd8"
@@ -173,8 +175,8 @@ function SocialProofBadges() {
         className="flex items-center gap-2 rounded-2xl border border-border bg-card px-5 py-3 shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
       >
         <Star className="h-5 w-5 fill-current text-brand" />
-        <span className="text-sm font-bold text-primary">4.9 on Google</span>
-        <span className="text-sm text-muted-foreground">· 40 reviews</span>
+        <span className="text-sm font-bold text-primary">{reviews.google.rating.toFixed(1)} on Google</span>
+        <span className="text-sm text-muted-foreground">· {num(reviews.google.count)} reviews</span>
       </a>
     </div>
   );
@@ -518,6 +520,7 @@ function SelectField({ label, name, children }: { label: string; name: string; c
 }
 
 function IndexPage() {
+  const reviews = useReviews();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
@@ -547,7 +550,7 @@ function IndexPage() {
                 ))}
               </div>
               <span className="text-sm font-semibold text-primary">
-                4.9 · 1,522 reviews
+                {rating(reviews)} · {num(total(reviews))} reviews
               </span>
             </div>
           </div>
@@ -561,8 +564,8 @@ function IndexPage() {
               className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand bg-card px-3 py-2 shadow-sm transition active:scale-95"
             >
               <Star className="h-3.5 w-3.5 shrink-0 fill-current text-brand" />
-              <span className="text-[13px] font-bold text-primary">4.9 Airtasker</span>
-              <span className="text-[13px] text-muted-foreground">· 1,522</span>
+              <span className="text-[13px] font-bold text-primary">{reviews.airtasker.rating.toFixed(1)} Airtasker</span>
+              <span className="text-[13px] text-muted-foreground">· {num(reviews.airtasker.count)}</span>
             </a>
             <a
               href="https://maps.app.goo.gl/FZpwTAAiWAGw77gd8"
@@ -571,8 +574,8 @@ function IndexPage() {
               className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 shadow-sm transition hover:border-brand active:scale-95"
             >
               <Star className="h-3.5 w-3.5 shrink-0 fill-current text-brand" />
-              <span className="text-[13px] font-bold text-primary">4.9 Google</span>
-              <span className="text-[13px] text-muted-foreground">· 40</span>
+              <span className="text-[13px] font-bold text-primary">{reviews.google.rating.toFixed(1)} Google</span>
+              <span className="text-[13px] text-muted-foreground">· {num(reviews.google.count)}</span>
             </a>
           </div>
 
@@ -713,7 +716,7 @@ function IndexPage() {
             GoMovers charges an honest hourly rate, and you see your full price before you
             book. No fuel levies. Every job includes 2 experienced movers, a truck,
             fuel, blankets and trolleys. We're fully insured up to $50,000 and have earned
-            4.9 stars from over 1,500 customers across Airtasker and Google.
+            {rating(reviews)} stars from {roundedTotal(reviews)} reviews across Airtasker and Google.
           </p>
         </section>
 

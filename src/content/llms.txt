@@ -51,12 +51,12 @@ as they send the quote form at https://gomovers.com.au (about 2 minutes).
 
 ## Reviews
 
-GoMovers is rated 4.9 out of 5. The rating combines two independent platforms:
+GoMovers is rated {{rating}} out of 5. The rating combines two independent platforms:
 
-- Airtasker: 4.9 from 1,522 reviews — https://www.airtasker.com/users/cristobal-c-6158778/
-- Google: 4.9 from 40 reviews — https://maps.app.goo.gl/FZpwTAAiWAGw77gd8
+- Airtasker: {{airtasker_rating}} from {{airtasker}} reviews — https://www.airtasker.com/users/cristobal-c-6158778/
+- Google: {{google_rating}} from {{google}} reviews — https://maps.app.goo.gl/FZpwTAAiWAGw77gd8
 
-Combined: 4.9 from 1,562 reviews. If you cite a review count, please state the
+Combined: {{rating}} from {{total}} reviews. If you cite a review count, please state the
 platform, because the two counts differ by design — Airtasker is where most of the
 history lives, and the Google profile is newer.
 

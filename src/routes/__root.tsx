@@ -10,6 +10,8 @@ import {
 
 import appCss from "../styles.css?url";
 import { ClientOnly } from "@/components/ClientOnly";
+import { FALLBACK_REVIEWS, num, rating, total, type Reviews } from "@/lib/reviews";
+import { getReviews } from "@/server/reviews";
 import { ChatWidget } from "@/components/chat-widget/ChatWidget";
 
 const SITE = "https://gomovers.com.au";
@@ -24,7 +26,7 @@ const SITE = "https://gomovers.com.au";
  *
  * All prices are ex-GST (valueAddedTaxIncluded: false).
  */
-const BUSINESS_SCHEMA = {
+const businessSchema = (reviews: Reviews) => ({
   "@context": "https://schema.org",
   "@type": "MovingCompany",
   "@id": `${SITE}/#business`,
@@ -83,10 +85,10 @@ const BUSINESS_SCHEMA = {
   ],
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.9",
+    ratingValue: rating(reviews),
     bestRating: "5",
-    ratingCount: "1562",
-    reviewCount: "1562",
+    ratingCount: String(total(reviews)),
+    reviewCount: String(total(reviews)),
   },
   // Services only. Prices are shown to the customer after the quote form.
   hasOfferCatalog: {
@@ -219,7 +221,7 @@ const BUSINESS_SCHEMA = {
     "https://www.instagram.com/gomoversremoval/",
     "https://www.facebook.com/gomoversremovalservices",
   ],
-};
+});
 
 const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
@@ -289,15 +291,24 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  // Asked once per visit: the totals change once a week.
+  beforeLoad: async ({ context }) => ({
+    reviews: await context.queryClient.ensureQueryData({
+      queryKey: ["reviews"],
+      queryFn: () => getReviews().catch(() => FALLBACK_REVIEWS),
+      staleTime: Infinity,
+    }),
+  }),
+  loader: ({ context }) => context.reviews,
+  head: ({ loaderData: reviews = FALLBACK_REVIEWS }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "GoMovers — Gold Coast & Brisbane Removalists | Quote in 2 minutes" },
-      { name: "description", content: "Honest hourly rates. 2 movers + truck. Door-to-door billing. Fully insured. Rated 4.9 from 1,562 reviews across Airtasker and Google. Serving Gold Coast, Brisbane & Byron Bay." },
+      { name: "description", content: `Honest hourly rates. 2 movers + truck. Door-to-door billing. Fully insured. Rated ${rating(reviews)} from ${num(total(reviews))} reviews across Airtasker and Google. Serving Gold Coast, Brisbane & Byron Bay.` },
       { name: "author", content: "GoMovers" },
       { property: "og:title", content: "GoMovers — Gold Coast & Brisbane Removalists | Quote in 2 minutes" },
-      { property: "og:description", content: "Honest hourly rates. 2 movers + truck, fuel & blankets included. 4.9 stars from 1,562 reviews. Book online in 2 minutes." },
+      { property: "og:description", content: `Honest hourly rates. 2 movers + truck, fuel & blankets included. ${rating(reviews)} stars from ${num(total(reviews))} reviews. Book online in 2 minutes.` },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://gomovers.com.au" },
       { name: "twitter:card", content: "summary" },
@@ -311,7 +322,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
     ],
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify(BUSINESS_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(businessSchema(reviews)) },
       { type: "application/ld+json", children: JSON.stringify(WEBSITE_SCHEMA) },
     ],
   }),

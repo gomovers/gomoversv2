@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Star, Shield, Truck } from "lucide-react";
 import logoFinal from "@/assets/logo_final.png";
+import { rating, roundedTotal, useReviews } from "@/lib/reviews";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
 
@@ -41,8 +42,9 @@ export function SeoLayout({ children }: { children: React.ReactNode }) {
 }
 
 export function TrustStrip() {
+  const reviews = useReviews();
   const items = [
-    { icon: Star, text: "4.9★ from 1,500+ reviews" },
+    { icon: Star, text: `${rating(reviews)}★ from ${roundedTotal(reviews)} reviews` },
     { icon: Truck, text: "4,200+ moves" },
     { icon: Shield, text: "Insured to $50,000" },
   ];

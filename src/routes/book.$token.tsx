@@ -140,7 +140,16 @@ function Confirmed({ v }: { v: BookingView }) {
       <ul className="mt-4 flex flex-col gap-2 leading-relaxed text-foreground">
         <li>{truck?.name} with two movers.</li>
         <li>Your {money(v.deposit)} deposit is paid. It comes off your final bill.</li>
-        <li>Need to change something? Call or text us on 0452 261 274.</li>
+        <li>
+          Need to change something? Email{" "}
+          <a
+            href="mailto:contact@gomovers.com.au?subject=Change%20my%20booking"
+            className="font-semibold underline underline-offset-4"
+          >
+            contact@gomovers.com.au
+          </a>
+          .
+        </li>
       </ul>
     </section>
   );
@@ -461,7 +470,10 @@ function Booking({ v }: { v: BookingView }) {
             <li>It comes off your final bill.</li>
             <li>Cancel more than 48 hours before and you get it back in full.</li>
             <li>Cancel later than that and the deposit is kept.</li>
-            <li>You can change the date once for free, if the new date is available.</li>
+            <li>
+              You can change the date once for free, if the new date is available. Email{" "}
+              contact@gomovers.com.au.
+            </li>
           </ul>
           <label className="mt-4 flex items-start gap-3 text-sm font-semibold text-primary">
             <input

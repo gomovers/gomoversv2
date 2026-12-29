@@ -5,6 +5,7 @@ import heroMover from "@/assets/hero-mover.jpg";
 import logoFinal from "@/assets/logo_final.png";
 import { Truck, Home, Building2, Package, Piano, Sofa, Shield, Star, Phone, ArrowLeft, Calendar, MapPin, User, Mail, ChevronLeft, ChevronRight, Instagram, Facebook } from "lucide-react";
 import { checkMobile } from "@/lib/phone";
+import { checkAddress } from "@/lib/address";
 import { createBooking } from "@/server/createBooking";
 import { GuideDownload } from "@/components/GuideDownload";
 import { ClientOnly } from "@/components/ClientOnly";
@@ -363,8 +364,8 @@ function BookingPanel() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <Field icon={MapPin} label="Pick-up suburb" name="origin" placeholder="e.g. Mermaid Beach" />
-            <Field icon={MapPin} label="Drop-off suburb" name="destination" placeholder="e.g. Burleigh Heads" />
+            <Field icon={MapPin} label="Pick-up address" name="origin" placeholder="e.g. 12 Smith St, Robina" onChange={checkAddress} />
+            <Field icon={MapPin} label="Drop-off address" name="destination" placeholder="e.g. 8 Beach Rd, Burleigh Heads" onChange={checkAddress} />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <SelectField label="Move size" name="size">

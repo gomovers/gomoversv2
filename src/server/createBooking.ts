@@ -3,12 +3,13 @@ import { env } from "cloudflare:workers";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { estimateFor, money } from "@/data/pricing";
+import { suburbOf, SUBURB_ERROR } from "@/lib/address";
 import { auMobile, MOBILE_ERROR } from "@/lib/phone";
 
 const schema = z.object({
   service: z.string().min(1),
-  origin: z.string().min(1),
-  destination: z.string().min(1),
+  origin: z.string().min(1).max(200),
+  destination: z.string().min(1).max(200),
   size: z.string().min(1),
   preferred_date: z.string().min(1),
   name: z.string().min(1, "Name is required"),
@@ -23,6 +24,12 @@ export const createBooking = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const phone = auMobile(data.phone);
     if (!phone) throw new Error(MOBILE_ERROR);
+    // Only the suburb goes to origin/destination: prices, SMS and other customers' booking
+    // pages read those. The full address goes to notes, for the office.
+    const origin = suburbOf(data.origin);
+    const destination = suburbOf(data.destination);
+    if (!origin || !destination) throw new Error(SUBURB_ERROR);
+    const full = origin !== data.origin.trim() || destination !== data.destination.trim();
     const supabaseUrl = env.SUPABASE_URL ?? process.env.SUPABASE_URL;
     const supabaseKey = env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
     const resendKey = env.RESEND_API_KEY ?? process.env.RESEND_API_KEY;
@@ -36,8 +43,9 @@ export const createBooking = createServerFn({ method: "POST" })
 
     const { error: dbError } = await supabase.from("bookings").insert([{
       service: data.service,
-      origin: data.origin,
-      destination: data.destination,
+      origin,
+      destination,
+      ...(full ? { notes: `Pick-up: ${data.origin.trim()}\nDrop-off: ${data.destination.trim()}` } : {}),
       size: data.size,
       preferred_date: data.preferred_date,
       name: data.name,
@@ -47,7 +55,7 @@ export const createBooking = createServerFn({ method: "POST" })
 
     if (dbError) throw new Error("Could not save your booking. Please try again.");
 
-    const estimate = estimateFor(data);
+    const estimate = estimateFor({ ...data, origin, destination });
 
     if (resendKey && notifyEmail) {
       const rows = [

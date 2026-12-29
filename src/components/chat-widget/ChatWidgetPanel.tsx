@@ -1,10 +1,11 @@
+import { DateField } from "@/components/DateField";
+import { closedDays, type ClosedDays } from "@/server/onlineBooking";
 import { callOutFee, money } from "@/data/pricing";
 import { useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 import {
   X,
   Send,
   MapPin,
-  Calendar,
   MessageSquareText,
   User,
   Phone as PhoneIcon,
@@ -268,7 +269,16 @@ export function ChatWidgetPanel({ onClose }: { onClose: () => void }) {
         {step === "destination" && (
           <TextInputStep icon={MapPin} placeholder="e.g. Robina" onSubmit={handleDestination} />
         )}
-        {step === "date" && <DateInputStep onSubmit={handleDate} />}
+        {step === "date" && (
+          <DateInputStep
+            onSubmit={handleDate}
+            load={() =>
+              closedDays({
+                data: { origin: form.origin_suburb, destination: form.destination_suburb },
+              })
+            }
+          />
+        )}
         {step === "home_size" && (
           <ChoiceStep options={HOME_SIZE_OPTIONS} onSubmit={handleHomeSize} />
         )}
@@ -337,9 +347,14 @@ function TextInputStep({
   );
 }
 
-function DateInputStep({ onSubmit }: { onSubmit: (value: string) => void }) {
+function DateInputStep({
+  onSubmit,
+  load,
+}: {
+  onSubmit: (value: string) => void;
+  load: () => Promise<ClosedDays | null>;
+}) {
   const [value, setValue] = useState("");
-  const today = new Date().toISOString().slice(0, 10);
 
   return (
     <form
@@ -349,15 +364,15 @@ function DateInputStep({ onSubmit }: { onSubmit: (value: string) => void }) {
       }}
       className="flex items-center gap-2"
     >
-      <div className="flex flex-1 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2.5 focus-within:border-brand">
-        <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
-        <input
-          type="date"
-          min={today}
+      <div className="min-w-0 flex-1">
+        <DateField
+          id="chat-date"
+          name="move_date"
+          label="Move date"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
-          aria-label="Move date"
-          className="w-full bg-transparent text-sm text-primary outline-none"
+          onChange={setValue}
+          load={load}
+          className="rounded-xl border border-border bg-card px-3 py-2.5 text-sm outline-none focus-visible:border-brand"
         />
       </div>
       <button

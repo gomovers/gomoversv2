@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 import { z } from "zod";
+import { suburbOf } from "@/lib/address";
 
 const text = (max: number) => z.string().max(max).optional();
 const schema = z.object({
@@ -55,16 +56,50 @@ export type BookingView = {
 };
 export type BookingReply = { view?: BookingView; url?: string; error?: string };
 
+function engineUrl(): string | null {
+  const vars = env as unknown as Record<string, string | undefined>;
+  const base = vars.SUPABASE_URL ?? process.env.SUPABASE_URL;
+  // Only the host counts: the saved address may end in a slash or a path.
+  return (
+    vars.BOOKING_API_URL ??
+    (base ? new URL("/functions/v1/online-booking", base.trim()).href : null)
+  );
+}
+
+export type ClosedDays = { from: string; to: string; closed: string[]; holidays: string[] };
+
+/** Days with no crew, for the date field. Null when we cannot tell. */
+export const closedDays = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) =>
+    z.object({ size: text(40), origin: text(200), destination: text(200) }).parse(data),
+  )
+  .handler(async ({ data }): Promise<ClosedDays | null> => {
+    const api = engineUrl();
+    if (!api) return null;
+    try {
+      const r = await fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "closed",
+          size: data.size,
+          origin: suburbOf(data.origin ?? ""),
+          destination: suburbOf(data.destination ?? ""),
+        }),
+        signal: AbortSignal.timeout(5000),
+      });
+      return r.ok ? ((await r.json()) as ClosedDays) : null;
+    } catch (e) {
+      console.log("closed days", String(e));
+      return null;
+    }
+  });
+
 /** The booking engine is a Supabase function; the browser only ever talks to this server. */
 export const onlineBooking = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }): Promise<BookingReply> => {
-    const vars = env as unknown as Record<string, string | undefined>;
-    const base = vars.SUPABASE_URL ?? process.env.SUPABASE_URL;
-    // Only the host counts: the saved address may end in a slash or a path.
-    const api =
-      vars.BOOKING_API_URL ??
-      (base ? new URL("/functions/v1/online-booking", base.trim()).href : null);
+    const api = engineUrl();
     if (!api) return { error: "server" };
     try {
       const r = await fetch(api, {

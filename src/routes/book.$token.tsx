@@ -1,3 +1,4 @@
+import { DateField } from "@/components/DateField";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { CalendarCheck, Clock, Phone, ShieldCheck } from "lucide-react";
@@ -656,13 +657,13 @@ function AnotherTime({ v, token }: { v: BookingView; token: string }) {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id="ask-date" label="Date">
-            <input
+            <DateField
               id="ask-date"
               name="ask-date"
-              type="date"
-              required
+              label="Date"
               value={day}
-              onChange={(e) => setDay(e.target.value)}
+              onChange={setDay}
+              maxDays={90}
               className={input}
             />
           </Field>

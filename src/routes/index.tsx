@@ -3,16 +3,18 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import heroMover from "@/assets/hero-mover.jpg";
 import logoFinal from "@/assets/logo_final.png";
-import { Truck, Home, Building2, Package, Piano, Sofa, Shield, Star, Phone, ArrowLeft, Calendar, MapPin, User, Mail, ChevronLeft, ChevronRight, Instagram, Facebook } from "lucide-react";
+import { Truck, Home, Building2, Package, Piano, Sofa, Shield, Star, Phone, ArrowLeft, MapPin, User, Mail, ChevronLeft, ChevronRight, Instagram, Facebook } from "lucide-react";
 import { checkMobile } from "@/lib/phone";
 import { checkAddress } from "@/lib/address";
 import { createBooking } from "@/server/createBooking";
+import { closedDays } from "@/server/onlineBooking";
+import { DateField } from "@/components/DateField";
 import { GuideDownload } from "@/components/GuideDownload";
 import { ClientOnly } from "@/components/ClientOnly";
 import { num, rating, roundedTotal, total, useReviews } from "@/lib/reviews";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
-import { CALL_OUT_MIN, incGst, money, TRUCKS, type Estimate } from "@/data/pricing";
+import { CALL_OUT_MIN, money, TRUCKS, type Estimate } from "@/data/pricing";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -294,6 +296,9 @@ function BookingPanel() {
   const [selected, setSelected] = useState<ServiceId | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [estimate, setEstimate] = useState<Estimate | null>(null);
+  const [book, setBook] = useState<{ token: string; deposit: number } | null>(null);
+  const [date, setDate] = useState("");
+  const form = useRef<HTMLFormElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -316,6 +321,7 @@ function BookingPanel() {
         },
       });
       setEstimate(result.estimate);
+      setBook(result.book);
       setSubmitted(true);
       const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
       if (w.fbq) w.fbq("track", "Lead");
@@ -358,12 +364,31 @@ function BookingPanel() {
             </div>
             <h3 className="mt-3 text-lg font-bold text-primary">Request received</h3>
             {estimate && <EstimateSummary estimate={estimate} />}
-            <p className="mt-4 text-sm text-muted-foreground">
-              We'll contact you to confirm availability and your final price before you book.
-            </p>
+            {book ? (
+              <>
+                <p className="mt-5 text-sm text-primary">
+                  Lock in your day with a <strong>{money(book.deposit)} deposit</strong>. It comes off
+                  your final bill.
+                </p>
+                <Link
+                  to="/book/$token"
+                  params={{ token: book.token }}
+                  className="mt-3 block rounded-xl bg-brand px-5 py-3 text-base font-bold text-brand-foreground shadow-sm transition hover:opacity-90"
+                >
+                  Choose your time and book →
+                </Link>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Not ready yet? We'll contact you to help you book.
+                </p>
+              </>
+            ) : (
+              <p className="mt-4 text-sm text-muted-foreground">
+                We'll contact you to confirm availability and your final price before you book.
+              </p>
+            )}
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form ref={form} onSubmit={handleSubmit} className="flex flex-col gap-4">
             <Field icon={MapPin} label="Pick-up address" name="origin" placeholder="e.g. 12 Smith St, Robina" onChange={checkAddress} />
             <Field icon={MapPin} label="Drop-off address" name="destination" placeholder="e.g. 8 Beach Rd, Burleigh Heads" onChange={checkAddress} />
 
@@ -377,7 +402,26 @@ function BookingPanel() {
                 <option>4+ Bedrooms</option>
                 <option>Office</option>
               </SelectField>
-              <Field icon={Calendar} label="Preferred date" name="date" type="date" />
+              <div>
+                <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Preferred date
+                </span>
+                <DateField
+                  id="date"
+                  name="date"
+                  label="Preferred date"
+                  value={date}
+                  onChange={setDate}
+                  load={() => {
+                    const fd = new FormData(form.current!);
+                    const get = (k: string) => String(fd.get(k) ?? "").slice(0, 200);
+                    return closedDays({
+                      data: { size: get("size"), origin: get("origin"), destination: get("destination") },
+                    });
+                  }}
+                  className="rounded-xl border border-border bg-card px-3 py-2.5 text-sm outline-none focus-visible:border-brand"
+                />
+              </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -456,13 +500,13 @@ function EstimateSummary({ estimate }: { estimate: Estimate }) {
       rows.push([
         `${t.name} (${t.volume} m³)`,
         `${money(t.hourly)}/hr + GST`,
-        `${money(incGst(t.hourly))}/hr inc GST · 2 movers`,
+        "2 movers",
       ]);
     }
     rows.push(
       callOut === null
         ? ["Call-out fee", "To be confirmed", `from ${money(CALL_OUT_MIN)} + GST`]
-        : ["Call-out fee", `${money(callOut)} + GST`, `${money(incGst(callOut))} inc GST · charged once`],
+        : ["Call-out fee", `${money(callOut)} + GST`, "charged once"],
     );
     if (callOut !== null) rows.push(["Minimum", `${minHours} hours`, null]);
   } else {

@@ -3,6 +3,7 @@ import { env } from "cloudflare:workers";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { estimateFor, money } from "@/data/pricing";
+import { addDays, todayQld } from "@/lib/dates";
 import { suburbOf, SUBURB_ERROR } from "@/lib/address";
 import { auMobile, MOBILE_ERROR } from "@/lib/phone";
 
@@ -41,7 +42,7 @@ export const createBooking = createServerFn({ method: "POST" })
 
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const { error: dbError } = await supabase.from("bookings").insert([{
+    const { data: lead, error: dbError } = await supabase.from("bookings").insert([{
       service: data.service,
       origin,
       destination,
@@ -51,7 +52,7 @@ export const createBooking = createServerFn({ method: "POST" })
       name: data.name,
       phone,
       email: data.email,
-    }]);
+    }]).select("id").single();
 
     if (dbError) throw new Error("Could not save your booking. Please try again.");
 
@@ -88,5 +89,27 @@ export const createBooking = createServerFn({ method: "POST" })
       });
     }
 
-    return { ok: true as const, estimate };
+    // Same rules as the booking engine: homes up to 3 bedrooms, known suburbs, next 60 days.
+    // Everything else is quoted by a person. A failure here never loses the lead.
+    let book: { token: string; deposit: number } | null = null;
+    if (
+      lead &&
+      estimate.hourly &&
+      estimate.callOut !== null &&
+      !/^([4-9]|\d{2})/.test(data.size) &&
+      data.preferred_date <= addDays(todayQld(), 60)
+    ) {
+      const { data: link, error } = await supabase
+        .from("online_bookings")
+        .insert([{
+          lead_id: lead.id,
+          details: full ? { pickup: data.origin.trim(), dropoff: data.destination.trim() } : {},
+        }])
+        .select("token,deposit_cents")
+        .single();
+      if (link) book = { token: link.token, deposit: link.deposit_cents / 100 };
+      else console.log("booking link", error?.message);
+    }
+
+    return { ok: true as const, estimate, book };
   });

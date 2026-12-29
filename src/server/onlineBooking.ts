@@ -55,7 +55,10 @@ export const onlineBooking = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<BookingReply> => {
     const vars = env as unknown as Record<string, string | undefined>;
     const base = vars.SUPABASE_URL ?? process.env.SUPABASE_URL;
-    const api = vars.BOOKING_API_URL ?? (base ? `${base}/functions/v1/online-booking` : null);
+    // Only the host counts: the saved address may end in a slash or a path.
+    const api =
+      vars.BOOKING_API_URL ??
+      (base ? new URL("/functions/v1/online-booking", base.trim()).href : null);
     if (!api) return { error: "server" };
     try {
       const r = await fetch(api, {
@@ -68,7 +71,8 @@ export const onlineBooking = createServerFn({ method: "POST" })
       return data.action === "view"
         ? { view: body as unknown as BookingView }
         : { url: typeof body.url === "string" ? body.url : undefined };
-    } catch {
+    } catch (e) {
+      console.log("booking engine", String(e));
       return { error: "server" };
     }
   });

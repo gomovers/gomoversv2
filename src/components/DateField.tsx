@@ -38,6 +38,7 @@ export function DateField({
   // Still needed while the calendar closes: it is drawn until the animation ends.
   const today = todayQld();
   const closed = new Set(info?.closed);
+  const booked = new Set(info?.booked);
 
   // Asked for before the calendar opens, so nobody waits; refreshed on opening, when the
   // size and suburbs are known.
@@ -102,6 +103,15 @@ export function DateField({
           defaultMonth={fromIso(value || addDays(todayQld(), 1))}
           startMonth={fromIso(todayQld())}
           disabled={busy ? () => true : isClosed}
+          modifiers={{ booked: (d) => !busy && booked.has(toIso(d)) }}
+          modifiersClassNames={{
+            booked:
+              "opacity-100! [&>button]:line-through [&>button]:decoration-2 [&>button]:opacity-100! [&>button]:text-muted-foreground",
+          }}
+          labels={{
+            labelDayButton: (d, m) =>
+              `${d.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" })}${m.booked ? ", fully booked" : ""}${m.selected ? ", selected" : ""}`,
+          }}
           onSelect={(d) => {
             if (!d) return;
             onChange(toIso(d));
@@ -113,7 +123,7 @@ export function DateField({
           <p role="status" className="max-w-72 px-4 pb-4 text-xs text-muted-foreground">
             {busy
               ? "Checking available days…"
-              : "Grey days are not available. Need one of them? Call 0452 261 274."}
+              : `${booked.size ? "Crossed-out days are fully booked with other moves. " : ""}We do not work on Sundays. Need another day? Call 0452 261 274.`}
           </p>
         )}
       </PopoverContent>

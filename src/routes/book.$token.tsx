@@ -8,6 +8,7 @@ import {
   type BookingReply,
   type BookingView,
   type TruckId,
+  type Why,
 } from "@/server/onlineBooking";
 import { auMobile, checkMobile, MOBILE_ERROR } from "@/lib/phone";
 
@@ -49,13 +50,19 @@ const ERRORS: Record<string, string> = {
   choose: "Please choose a truck, a day and a start time.",
   payment: "The payment page did not open. Nothing was charged. Please try again.",
 };
+const WHY: Record<Why, string> = {
+  booked: "Booked for another move",
+  truck: "This truck is booked for another move",
+  off: "Our crews are off",
+  trip: "Not enough time for this trip",
+};
 const errorText = (e: string) =>
   ERRORS[e] ?? "Something went wrong and nothing was charged. Please try again or call us.";
 
 const input =
   "w-full rounded-xl border border-input bg-background px-4 py-3 text-base text-foreground outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring user-invalid:border-destructive";
 const choice =
-  "relative flex cursor-pointer rounded-xl border-2 border-border bg-card p-4 transition-colors hover:border-brand has-checked:border-brand has-checked:bg-accent has-focus-visible:ring-2 has-focus-visible:ring-ring has-disabled:cursor-not-allowed has-disabled:opacity-50 has-disabled:hover:border-border";
+  "relative flex cursor-pointer rounded-xl border-2 border-border bg-card p-4 transition-colors hover:border-brand has-checked:border-brand has-checked:bg-accent has-focus-visible:ring-2 has-focus-visible:ring-ring has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:bg-muted has-disabled:hover:border-border";
 const button =
   "inline-flex w-full items-center justify-center rounded-xl bg-primary px-5 py-4 text-base font-bold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60";
 
@@ -208,7 +215,10 @@ function Booking({ v }: { v: BookingView }) {
       ...(ok && ok.date === date && ok[truck] ? [ok.start] : []),
     ]),
   ].sort();
+  // Taken times stay on the page with the reason, so a missing one does not look like a fault.
+  const slots = [...new Set([...(v.slots ?? []), ...times])].sort();
   const near = v.preferred ?? "";
+  const nearFull = v.full?.find((d) => d.date === near);
   const shown = all
     ? days
     : [...days]
@@ -222,6 +232,16 @@ function Booking({ v }: { v: BookingView }) {
         .concat(day ? [day] : [])
         .filter((d, i, list) => list.findIndex((x) => x.date === d.date) === i)
         .sort((a, b) => a.date.localeCompare(b.date));
+  // Full days between the ones on screen, and always the day they asked for.
+  const full = (v.full ?? []).filter(
+    (d) =>
+      d.date === near ||
+      (shown.length > 0 && d.date > shown[0].date && d.date < shown[shown.length - 1].date),
+  );
+  const cards = [
+    ...shown.map((d) => ({ ...d, closed: undefined as Why | undefined })),
+    ...full.map((d) => ({ date: d.date, small: [], big: [], why: undefined, closed: d.why })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
   const t = offer.trucks.find((x) => x.id === truck)!;
 
   const fail = async (code: string) => {
@@ -342,18 +362,20 @@ function Booking({ v }: { v: BookingView }) {
             <p className="mt-1 text-sm text-muted-foreground">
               {v.holidays?.includes(near)
                 ? `${dayText(near)} is a public holiday: our team has to confirm it and the hourly rate is ${v.holidayPct}% more.`
-                : `${dayText(near)} is not open for online booking.`}{" "}
+                : nearFull?.why === "booked"
+                  ? `${dayText(near)} is fully booked with other moves.`
+                  : `${dayText(near)} is not open for online booking.`}{" "}
               Ask us for it under “Need another time?” below, or pick one of the closest days.
             </p>
           )}
           {wished && truck === "big" && !wished.big.length && (
             <p className="mt-1 text-sm text-muted-foreground">
-              The 8.2 ton truck is taken on {dayText(wished.date)}. It is free on the days below.
+              The 8.2 ton truck is not free on {dayText(wished.date)}. Pick one of the days below.
             </p>
           )}
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {shown.map((d) => {
-              const n = d[truck].length;
+            {cards.map((d) => {
+              const n = (d[truck] as string[]).length;
               return (
                 <label key={d.date} className={choice}>
                   <input
@@ -365,7 +387,7 @@ function Booking({ v }: { v: BookingView }) {
                     disabled={!n}
                     onChange={() => {
                       setDate(d.date);
-                      if (!d[truck].includes(start)) setStart("");
+                      if (!(d[truck] as string[]).includes(start)) setStart("");
                     }}
                   />
                   <span>
@@ -377,7 +399,17 @@ function Booking({ v }: { v: BookingView }) {
                           : "block text-sm text-muted-foreground"
                       }
                     >
-                      {n === 0 ? "Truck taken" : n === 1 ? "Only 1 time left" : `${n} times`}
+                      {d.closed
+                        ? d.closed === "booked"
+                          ? "Fully booked"
+                          : WHY[d.closed]
+                        : n === 0
+                          ? Object.values(d.why?.[truck] ?? {}).includes("truck")
+                            ? "Truck booked"
+                            : "Fully booked"
+                          : n === 1
+                            ? "Only 1 time left"
+                            : `${n} times`}
                     </span>
                   </span>
                 </label>
@@ -401,20 +433,37 @@ function Booking({ v }: { v: BookingView }) {
               Start time on {dayText(date, true)}
             </legend>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {times.map((s) => (
-                <label key={s} className={`${choice} justify-center`}>
+              {slots.map((s) => (
+                <label key={s} className={`${choice} items-center justify-center text-center`}>
                   <input
                     type="radio"
                     name="start"
                     required
                     className="sr-only"
                     checked={start === s}
+                    disabled={!times.includes(s)}
                     onChange={() => setStart(s)}
                   />
-                  <span className="font-bold tabular-nums text-primary">{timeText(s)}</span>
+                  {times.includes(s) ? (
+                    <span className="font-bold tabular-nums text-primary">{timeText(s)}</span>
+                  ) : (
+                    <span className="text-muted-foreground">
+                      <span className="block font-bold tabular-nums line-through">
+                        {timeText(s)}
+                      </span>
+                      <span className="block text-xs leading-snug">
+                        {WHY[day?.why?.[truck]?.[s] ?? "booked"]}
+                      </span>
+                    </span>
+                  )}
                 </label>
               ))}
             </div>
+            {!!v.slots?.length && v.slots.every((s) => s < "12:00") && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                Moves this size start in the morning, so we can finish the same day.
+              </p>
+            )}
           </fieldset>
         )}
 
@@ -443,10 +492,7 @@ function Booking({ v }: { v: BookingView }) {
                 : "We text your confirmation here."}
             </p>
           </Field>
-          <Field
-            id="email"
-            label={v.mailHint ? "Use a different email (optional)" : "Your email"}
-          >
+          <Field id="email" label={v.mailHint ? "Use a different email (optional)" : "Your email"}>
             <input
               id="email"
               name="email"

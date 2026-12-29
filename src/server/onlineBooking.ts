@@ -21,6 +21,8 @@ const schema = z.object({
 });
 
 export type TruckId = "small" | "big";
+/** Why a time cannot be chosen: other moves, only the big truck taken, crews off, or too far. */
+export type Why = "booked" | "truck" | "off" | "trip";
 type Slot = { date: string; start: string };
 type Offer = {
   /** Net amounts: the page always says "+ GST". */
@@ -47,7 +49,16 @@ export type BookingView = {
   holidays?: string[];
   holidayPct?: number;
   booking?: (Slot & { truck: TruckId }) | null;
-  days?: { date: string; small: string[]; big: string[] }[];
+  days?: {
+    date: string;
+    small: string[];
+    big: string[];
+    why?: Record<TruckId, Record<string, Why>>;
+  }[];
+  /** Start times for this size of move, free or not. */
+  slots?: string[];
+  /** Working days with no time left. */
+  full?: { date: string; why: Why }[];
   held?: (Slot & { truck: TruckId; until: string }) | null;
   details?: { pickup?: string; dropoff?: string; access?: string; items?: string };
   approved?: (Slot & { small: boolean; big: boolean }) | null;
@@ -56,7 +67,14 @@ export type BookingView = {
 };
 export type BookingReply = { view?: BookingView; url?: string; error?: string };
 
-export type ClosedDays = { from: string; to: string; closed: string[]; holidays: string[] };
+export type ClosedDays = {
+  from: string;
+  to: string;
+  closed: string[];
+  /** Of the closed ones, those taken by other moves. */
+  booked?: string[];
+  holidays: string[];
+};
 
 /** Days with no crew, for the date field. Null when we cannot tell. */
 export const closedDays = createServerFn({ method: "POST" })

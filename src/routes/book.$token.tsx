@@ -173,11 +173,12 @@ function Waiting() {
 function Booking({ v }: { v: BookingView }) {
   const router = useRouter();
   const { token } = Route.useParams();
-  const offer = v.offer!;
   const days = v.days ?? [];
   const wished = v.preferred ? days.find((d) => d.date === v.preferred) : undefined;
   const [truck, setTruck] = useState<TruckId>(v.held?.truck ?? "small");
   const [date, setDate] = useState(v.held?.date ?? v.approved?.date ?? wished?.date ?? "");
+  const isHoliday = !!v.holidayOffer && !!v.holidays?.includes(date);
+  const offer = isHoliday ? v.holidayOffer! : v.offer!;
   const [start, setStart] = useState(v.held?.start ?? v.approved?.start ?? "");
   const [all, setAll] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -311,14 +312,20 @@ function Booking({ v }: { v: BookingView }) {
             Minimum {offer.minHours} hours plus a {money(offer.callOut)} call-out, so from{" "}
             <strong className="text-primary">{money(t.minTotal)}</strong> in total. GST included.
           </p>
+          {isHoliday && (
+            <p className="mt-1 text-sm font-semibold text-primary">
+              {dayText(date)} is a public holiday: the hourly rate above includes the extra{" "}
+              {v.holidayPct}%.
+            </p>
+          )}
         </fieldset>
 
         <fieldset>
           <legend className="text-lg font-bold text-primary">Day</legend>
           {near && !wished && (
             <p className="mt-1 text-sm text-muted-foreground">
-              {v.holiday
-                ? `${dayText(near)} is a public holiday, so our team has to confirm it.`
+              {v.holidays?.includes(near)
+                ? `${dayText(near)} is a public holiday: our team has to confirm it and the hourly rate is ${v.holidayPct}% more.`
                 : `${dayText(near)} is not open for online booking.`}{" "}
               Ask us for it under “Need another time?” below, or pick one of the closest days.
             </p>
@@ -488,7 +495,7 @@ function Booking({ v }: { v: BookingView }) {
         </div>
       </form>
 
-      <AnotherTime token={token} />
+      <AnotherTime v={v} token={token} />
     </>
   );
 }
@@ -551,8 +558,9 @@ function Held({ v, token }: { v: BookingView; token: string }) {
   );
 }
 
-function AnotherTime({ token }: { token: string }) {
+function AnotherTime({ v, token }: { v: BookingView; token: string }) {
   const router = useRouter();
+  const [day, setDay] = useState("");
   const [state, setState] = useState<"" | "busy" | "sent" | "error">("");
   return (
     <details className="mt-8 rounded-2xl border border-border bg-card p-5 shadow-sm">
@@ -585,12 +593,25 @@ function AnotherTime({ token }: { token: string }) {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id="ask-date" label="Date">
-            <input id="ask-date" name="ask-date" type="date" required className={input} />
+            <input
+              id="ask-date"
+              name="ask-date"
+              type="date"
+              required
+              value={day}
+              onChange={(e) => setDay(e.target.value)}
+              className={input}
+            />
           </Field>
           <Field id="ask-time" label="Start time (Queensland)">
             <input id="ask-time" name="ask-time" type="time" required className={input} />
           </Field>
         </div>
+        <p role="status" className="text-sm font-semibold text-primary empty:hidden">
+          {v.holidays?.includes(day) &&
+            v.holidayOffer &&
+            `${dayText(day)} is a public holiday. The hourly rate is ${v.holidayPct}% more: ${v.holidayOffer.trucks.map((t) => `${money(t.hourly)} for the ${t.name}`).join(", ")}. GST included.`}
+        </p>
         <Field id="ask-message" label="Anything we should know (optional)">
           <input
             id="ask-message"

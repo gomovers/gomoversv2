@@ -19,6 +19,11 @@ const schema = z.object({
 
 export type TruckId = "small" | "big";
 type Slot = { date: string; start: string };
+type Offer = {
+  callOut: number;
+  minHours: number;
+  trucks: { id: TruckId; name: string; volume: number; hourly: number; minTotal: number }[];
+};
 export type BookingView = {
   test: boolean;
   first: string;
@@ -28,18 +33,17 @@ export type BookingView = {
   preferred: string | null;
   deposit: number;
   status: "open" | "held" | "paid" | "custom" | "conflict" | "cancelled" | "quote";
-  offer: {
-    callOut: number;
-    minHours: number;
-    trucks: { id: TruckId; name: string; volume: number; hourly: number; minTotal: number }[];
-  } | null;
+  offer: Offer | null;
+  /** Same move on a public holiday. */
+  holidayOffer?: Offer | null;
+  holidays?: string[];
+  holidayPct?: number;
   booking?: (Slot & { truck: TruckId }) | null;
   days?: { date: string; small: string[]; big: string[] }[];
   held?: (Slot & { truck: TruckId; until: string }) | null;
   details?: { pickup?: string; dropoff?: string; access?: string; items?: string };
   approved?: (Slot & { small: boolean; big: boolean }) | null;
   asked?: Slot | null;
-  holiday?: boolean;
   recent?: { suburb: string; at: string }[];
 };
 export type BookingReply = { view?: BookingView; url?: string; error?: string };

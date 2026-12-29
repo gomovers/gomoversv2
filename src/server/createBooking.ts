@@ -6,6 +6,7 @@ import { estimateFor, money } from "@/data/pricing";
 import { addDays, todayQld } from "@/lib/dates";
 import { suburbOf, SUBURB_ERROR } from "@/lib/address";
 import { auMobile, MOBILE_ERROR } from "@/lib/phone";
+import { startBooking } from "@/server/bookingEngine";
 
 const schema = z.object({
   service: z.string().min(1),
@@ -42,7 +43,10 @@ export const createBooking = createServerFn({ method: "POST" })
 
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const { data: lead, error: dbError } = await supabase.from("bookings").insert([{
+    // The website key may add leads but never read them back, so the id is made here.
+    const lead = { id: crypto.randomUUID() };
+    const { error: dbError } = await supabase.from("bookings").insert([{
+      id: lead.id,
       service: data.service,
       origin,
       destination,
@@ -52,8 +56,9 @@ export const createBooking = createServerFn({ method: "POST" })
       name: data.name,
       phone,
       email: data.email,
-    }]).select("id").single();
+    }]);
 
+    if (dbError) console.log("lead not saved", dbError.code, dbError.message);
     if (dbError) throw new Error("Could not save your booking. Please try again.");
 
     const estimate = estimateFor({ ...data, origin, destination });
@@ -93,22 +98,12 @@ export const createBooking = createServerFn({ method: "POST" })
     // Everything else is quoted by a person. A failure here never loses the lead.
     let book: { token: string; deposit: number } | null = null;
     if (
-      lead &&
       estimate.hourly &&
       estimate.callOut !== null &&
       !/^([4-9]|\d{2})/.test(data.size) &&
       data.preferred_date <= addDays(todayQld(), 60)
     ) {
-      const { data: link, error } = await supabase
-        .from("online_bookings")
-        .insert([{
-          lead_id: lead.id,
-          details: full ? { pickup: data.origin.trim(), dropoff: data.destination.trim() } : {},
-        }])
-        .select("token,deposit_cents")
-        .single();
-      if (link) book = { token: link.token, deposit: link.deposit_cents / 100 };
-      else console.log("booking link", error?.message);
+      book = await startBooking(lead.id, full ? data.origin : "", full ? data.destination : "");
     }
 
     return { ok: true as const, estimate, book };

@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
-import { env } from "cloudflare:workers";
 import { z } from "zod";
 import { suburbOf } from "@/lib/address";
+import { engineUrl } from "@/server/bookingEngine";
 
 const text = (max: number) => z.string().max(max).optional();
 const schema = z.object({
@@ -55,16 +55,6 @@ export type BookingView = {
   recent?: { suburb: string; at: string }[];
 };
 export type BookingReply = { view?: BookingView; url?: string; error?: string };
-
-function engineUrl(): string | null {
-  const vars = env as unknown as Record<string, string | undefined>;
-  const base = vars.SUPABASE_URL ?? process.env.SUPABASE_URL;
-  // Only the host counts: the saved address may end in a slash or a path.
-  return (
-    vars.BOOKING_API_URL ??
-    (base ? new URL("/functions/v1/online-booking", base.trim()).href : null)
-  );
-}
 
 export type ClosedDays = { from: string; to: string; closed: string[]; holidays: string[] };
 

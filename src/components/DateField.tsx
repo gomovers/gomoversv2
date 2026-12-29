@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -35,8 +35,19 @@ export function DateField({
   const [busy, setBusy] = useState(false);
   const [info, setInfo] = useState<ClosedDays | null>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const today = open ? todayQld() : "";
+  // Still needed while the calendar closes: it is drawn until the animation ends.
+  const today = todayQld();
   const closed = new Set(info?.closed);
+
+  // Asked for before the calendar opens, so nobody waits; refreshed on opening, when the
+  // size and suburbs are known.
+  const first = useRef(load);
+  useEffect(() => {
+    first
+      .current?.()
+      .then((x) => setInfo((now) => now ?? x))
+      .catch(() => {});
+  }, []);
 
   const isClosed = (d: Date) => {
     const iso = toIso(d);
@@ -48,8 +59,9 @@ export function DateField({
   const toggle = async (next: boolean) => {
     setOpen(next);
     if (!next || !load) return;
-    setBusy(true);
-    setInfo(await load().catch(() => null));
+    setBusy(!info);
+    const fresh = await load().catch(() => null);
+    if (fresh) setInfo(fresh);
     setBusy(false);
   };
 

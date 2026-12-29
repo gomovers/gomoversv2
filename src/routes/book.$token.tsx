@@ -322,7 +322,7 @@ function Booking({ v }: { v: BookingView }) {
 
         <fieldset>
           <legend className="text-lg font-bold text-primary">Day</legend>
-          {near && !wished && (
+          {near && !wished && ok?.date !== near && (
             <p className="mt-1 text-sm text-muted-foreground">
               {v.holidays?.includes(near)
                 ? `${dayText(near)} is a public holiday: our team has to confirm it and the hourly rate is ${v.holidayPct}% more.`

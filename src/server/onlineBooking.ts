@@ -12,6 +12,7 @@ const schema = z.object({
   pickup: text(200),
   dropoff: text(200),
   phone: text(30),
+  email: text(200),
   access: text(500),
   items: text(1500),
   message: text(500),
@@ -35,6 +36,8 @@ export type BookingView = {
   preferred: string | null;
   /** Last 3 digits of the mobile that gets the confirmation: the link may be forwarded. Null = we need one. */
   phoneEnd?: string | null;
+  /** Like s•••@example.com. Null = we need one. */
+  mailHint?: string | null;
   deposit: number;
   status: "open" | "held" | "paid" | "custom" | "conflict" | "cancelled" | "quote";
   offer: Offer | null;

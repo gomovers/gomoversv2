@@ -43,6 +43,7 @@ const ERRORS: Record<string, string> = {
   taken: "Sorry, that time was just taken. Please pick another one.",
   address: "Please write both full addresses, with street and number.",
   phone: MOBILE_ERROR,
+  email: "Please enter a valid email, so we can send your confirmation.",
   terms: "Please accept the deposit conditions to continue.",
   choose: "Please choose a truck, a day and a start time.",
   payment: "The payment page did not open. Nothing was charged. Please try again.",
@@ -250,6 +251,7 @@ function Booking({ v }: { v: BookingView }) {
           dropoff: String(f.get("dropoff") ?? ""),
           // Left empty = keep the mobile we already have.
           phone: f.get("phone") ? (auMobile(String(f.get("phone"))) ?? "invalid") : undefined,
+          email: String(f.get("email") ?? "").trim() || undefined,
           access: String(f.get("access") ?? ""),
           items: String(f.get("items") ?? ""),
           terms: f.get("terms") === "on",
@@ -438,6 +440,28 @@ function Booking({ v }: { v: BookingView }) {
               {v.phoneEnd
                 ? `We text your confirmation to your mobile ending in ${v.phoneEnd}.`
                 : "We text your confirmation here."}
+            </p>
+          </Field>
+          <Field
+            id="email"
+            label={v.mailHint ? "Use a different email (optional)" : "Your email"}
+          >
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required={!v.mailHint}
+              maxLength={200}
+              autoComplete="email"
+              enterKeyHint="next"
+              placeholder="you@example.com"
+              aria-describedby="email-note"
+              className={input}
+            />
+            <p id="email-note" className="text-sm text-muted-foreground">
+              {v.mailHint
+                ? `We email your confirmation to ${v.mailHint}, and a reminder the day before.`
+                : "We email your confirmation here, and a reminder the day before."}
             </p>
           </Field>
           <Field id="pickup" label="Pick-up address">

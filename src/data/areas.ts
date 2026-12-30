@@ -21,6 +21,8 @@ export type Area = {
   intro: string[];
   /** What actually makes moving here different — access, housing, traffic */
   localNotes: { title: string; body: string }[];
+  /** Longer text under its own heading, only where there is something local to say */
+  sections?: { title: string; body: string[] }[];
   suburbs: string[];
   commonMoves: string[];
   faq: { q: string; a: string }[];
@@ -338,40 +340,68 @@ export const AREAS: Area[] = [
   {
     slug: "tweed-heads",
     name: "Tweed Heads",
-    region: "Tweed Coast, NSW",
+    region: "Tweed Heads & Tweed Coast, NSW",
     state: "NSW",
-    title: "Tweed Heads Removalists — Cross-Border Moves | GoMovers",
+    title: "Tweed Heads & Tweed Coast Removalists | GoMovers",
     description:
-      "Removalists in Tweed Heads, Banora Point, Kingscliff and Coolangatta. Cross-border QLD–NSW moves, fuel included, insured to $50,000.",
-    h1: "Removalists in Tweed Heads",
+      "Removalists for Tweed Heads, Banora Point, Kingscliff and the Tweed Coast. 2 movers + truck, same hourly rate across the border. See your price in 2 minutes.",
+    h1: "Removalists in Tweed Heads and the Tweed Coast",
     intro: [
-      "Tweed Heads and Coolangatta are twin towns split by the Queensland–New South Wales border, and plenty of our moves cross it — Gold Coast to Tweed, Tweed to Brisbane, and along the Tweed Coast to Kingscliff and Cabarita.",
-      "Cross-border moves use the same hourly rate as local ones: two movers and a truck, door-to-door, with fuel, blankets and trolleys included.",
+      "Tweed Heads and Coolangatta are twin towns split by the Queensland–New South Wales border, so a move of a few streets can be an interstate one. We move homes within the Tweed, between the Tweed and the Gold Coast, and up to Brisbane.",
+      "Our trucks leave from Mermaid Beach on the Gold Coast. The hourly rate is the same on both sides of the border: two movers and a truck, door-to-door, with fuel, blankets and trolleys included.",
     ],
     localNotes: [
       {
-        title: "Daylight saving",
-        body: "NSW runs daylight saving and Queensland doesn't, so from October to April Tweed is an hour ahead of the Gold Coast. We confirm your arrival time in your local time so there's no confusion.",
+        title: "Two time zones",
+        body: "NSW runs daylight saving and Queensland doesn't, so from October to April Tweed Heads is an hour ahead of Coolangatta. We confirm your arrival in your local time. If you have a lift or key pick-up booked on the other side, tell us which state's time it is in.",
+      },
+      {
+        title: "Units near the border",
+        body: "In apartment buildings around Tweed Heads and Coolangatta, ask your building manager about booking the lift and where a truck can stop. Send us the time slot and we'll plan the move around it.",
       },
       {
         title: "Banora Point and Terranora hills",
-        body: "Hillside homes with steep driveways are common. Let us know the access so we can plan where the truck parks.",
-      },
-      {
-        title: "Tweed Coast",
-        body: "We also cover Kingscliff, Cabarita Beach and Pottsville — and further south to Byron Bay.",
+        body: "Hillside homes with steep driveways are common. Tell us about the slope and any stairs, or send a photo, so we can plan where the truck parks.",
       },
     ],
-    suburbs: ["Tweed Heads", "Tweed Heads South", "Banora Point", "Terranora", "Coolangatta", "Kingscliff", "Cabarita Beach", "Pottsville"],
+    sections: [
+      {
+        title: "Removalists on the Tweed Coast",
+        body: [
+          "South of the river we cover Chinderah, Kingscliff, Casuarina, Cabarita Beach, Bogangar and Pottsville. The drive to the Tweed Coast is longer than to Tweed Heads, so it helps to have everything boxed and the hallway clear before the truck arrives: you pay for hours, and packed boxes load much faster.",
+          "If your street has little on-street parking, keep the driveway clear at both ends. The closer the truck parks, the faster the move.",
+        ],
+      },
+      {
+        title: "Downsizing or moving into a village",
+        body: [
+          "Moving from a family home in Banora Point or Tweed Heads South into a unit or an over-50s village? Check the village's move-in hours and truck access first. If you only need the bed, the fridge and a few pieces moved, tell us in the notes, because a smaller job takes fewer hours.",
+        ],
+      },
+    ],
+    suburbs: ["Tweed Heads", "Tweed Heads South", "Tweed Heads West", "Banora Point", "Terranora", "Coolangatta", "Chinderah", "Kingscliff", "Casuarina", "Cabarita Beach", "Bogangar", "Pottsville", "Murwillumbah"],
     commonMoves: [
       "Gold Coast to Tweed Heads",
       "Tweed Heads to Brisbane",
       "Coolangatta to Kingscliff",
+      "Tweed Coast to the Gold Coast",
     ],
     faq: [
       {
+        q: "How much do removalists cost in Tweed Heads?",
+        a: "You pay an hourly rate for two movers and a truck, with fuel, blankets and trolleys included. The total depends on the size of the home, the access and the distance. Fill in the form and your price appears on screen in about 2 minutes.",
+      },
+      {
         q: "Do you charge extra to cross the border?",
-        a: "No. Cross-border moves use the same hourly rate, billed door-to-door, with fuel included. As with any move, the price also depends on the distance.",
+        a: "No. Moves across the Queensland–NSW border use the same hourly rate, billed door-to-door, with fuel included. As with any move, the price also depends on the distance.",
+      },
+      {
+        q: "Do you cover Kingscliff, Casuarina and Pottsville?",
+        a: "Yes. We cover the Tweed Coast from Chinderah and Kingscliff down to Cabarita Beach and Pottsville, and further south to Byron Bay.",
+      },
+      {
+        q: "Can you move just one or two items in the Tweed?",
+        a: "Yes. We pick up and deliver single items such as couches, fridges, beds and Marketplace finds. Tell us both suburbs and what it is.",
       },
       {
         q: "Which time zone is my booking in?",

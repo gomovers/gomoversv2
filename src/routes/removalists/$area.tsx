@@ -46,7 +46,8 @@ export const Route = createFileRoute("/removalists/$area")({
             provider: { "@id": BUSINESS_ID },
             areaServed: area.suburbs.map((s) => ({
               "@type": "Place",
-              name: `${s}, ${area.state === "QLD" ? "Queensland" : "New South Wales"}`,
+              // the Tweed page also covers Coolangatta, on the Queensland side
+              name: `${s}, ${area.state === "QLD" || s === "Coolangatta" ? "Queensland" : "New South Wales"}`,
             })),
           }),
         },
@@ -124,6 +125,17 @@ function AreaPage() {
           ))}
         </div>
       </section>
+
+      {area.sections?.map((s) => (
+        <section key={s.title} className="mt-14 max-w-3xl">
+          <h2 className="mb-4 text-xl font-extrabold text-primary">{s.title}</h2>
+          <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+            {s.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <section className="mt-14 grid gap-6 sm:grid-cols-2">
         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">

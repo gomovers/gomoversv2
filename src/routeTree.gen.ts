@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as IndexRouteImport } from './routes/index'
@@ -18,6 +19,11 @@ import { Route as RemovalistsAreaRouteImport } from './routes/removalists/$area'
 import { Route as Guides7MovingMistakesRouteImport } from './routes/guides/7-moving-mistakes'
 import { Route as BookTokenRouteImport } from './routes/book.$token'
 
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/book/$token': typeof BookTokenRoute
   '/guides/7-moving-mistakes': typeof Guides7MovingMistakesRoute
   '/removalists/$area': typeof RemovalistsAreaRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/book/$token': typeof BookTokenRoute
   '/guides/7-moving-mistakes': typeof Guides7MovingMistakesRoute
   '/removalists/$area': typeof RemovalistsAreaRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/book/$token': typeof BookTokenRoute
   '/guides/7-moving-mistakes': typeof Guides7MovingMistakesRoute
   '/removalists/$area': typeof RemovalistsAreaRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/llms.txt'
     | '/pricing'
+    | '/privacy'
     | '/book/$token'
     | '/guides/7-moving-mistakes'
     | '/removalists/$area'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/llms.txt'
     | '/pricing'
+    | '/privacy'
     | '/book/$token'
     | '/guides/7-moving-mistakes'
     | '/removalists/$area'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/llms.txt'
     | '/pricing'
+    | '/privacy'
     | '/book/$token'
     | '/guides/7-moving-mistakes'
     | '/removalists/$area'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   BookTokenRoute: typeof BookTokenRoute
   Guides7MovingMistakesRoute: typeof Guides7MovingMistakesRoute
   RemovalistsAreaRoute: typeof RemovalistsAreaRoute
@@ -136,6 +149,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   BookTokenRoute: BookTokenRoute,
   Guides7MovingMistakesRoute: Guides7MovingMistakesRoute,
   RemovalistsAreaRoute: RemovalistsAreaRoute,

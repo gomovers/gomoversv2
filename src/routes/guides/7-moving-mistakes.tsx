@@ -174,7 +174,9 @@ function SevenMistakesPage() {
           © 2026 GoMovers Australia ·{" "}
           <a href="tel:0452261274" className="hover:text-brand">0452 261 274</a>{" "}
           ·{" "}
-          <a href="https://gomovers.com.au" className="hover:text-brand">gomovers.com.au</a>
+          <a href="https://gomovers.com.au" className="hover:text-brand">gomovers.com.au</a>{" "}
+          ·{" "}
+          <Link to="/privacy" className="hover:text-brand">Privacy Policy</Link>
         </div>
       </footer>
     </div>

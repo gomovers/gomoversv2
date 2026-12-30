@@ -809,7 +809,10 @@ function IndexPage() {
       <footer className="border-t border-border bg-primary text-primary-foreground">
         <div className="mx-auto max-w-7xl px-6 py-8 text-sm">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 GoMovers Australia · Based in Gold Coast &amp; Brisbane</span>
+            <span className="text-center sm:text-left">
+              © 2026 GoMovers Australia · Based in Gold Coast &amp; Brisbane ·{" "}
+              <Link to="/privacy" className="underline underline-offset-2 hover:text-brand">Privacy Policy</Link>
+            </span>
             <div className="flex items-center gap-4">
               <span>📞 0452 261 274 · Mon–Sat 7am–5pm · Sunday closed</span>
               <div className="flex items-center gap-3">

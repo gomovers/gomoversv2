@@ -158,6 +158,8 @@ export function SeoFooter() {
             </a>
             <br />
             Mon–Sat 7am–5pm · Sunday closed
+            <br />
+            <Link to="/privacy" className="hover:text-brand">Privacy Policy</Link>
           </p>
         </div>
       </div>

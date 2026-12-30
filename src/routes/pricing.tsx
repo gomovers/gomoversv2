@@ -262,7 +262,11 @@ function PricingPage() {
             ·{" "}
             <a href="mailto:contact@gomovers.com.au" className="font-semibold text-primary">
               contact@gomovers.com.au
-            </a>
+            </a>{" "}
+            ·{" "}
+            <Link to="/privacy" className="font-semibold text-primary">
+              Privacy Policy
+            </Link>
           </p>
         </section>
       </main>

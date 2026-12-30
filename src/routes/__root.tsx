@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -12,6 +14,7 @@ import appCss from "../styles.css?url";
 import { ClientOnly } from "@/components/ClientOnly";
 import { FALLBACK_REVIEWS, num, rating, total, type Reviews } from "@/lib/reviews";
 import { getReviews } from "@/server/reviews";
+import { GA_ID, trackContactClicks } from "@/lib/analytics";
 import { ChatWidget } from "@/components/chat-widget/ChatWidget";
 
 const SITE = "https://gomovers.com.au";
@@ -333,9 +336,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  // /book/<token> is a customer's private link: neither Google nor Meta may see that address.
+  const isPrivate = useRouterState({ select: (s) => s.location.pathname.startsWith("/book/") });
   return (
     <html lang="en">
       <head>
+        {/* Google tag (gtag.js) */}
+        {!isPrivate && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', '${GA_ID}');`,
+              }}
+            />
+          </>
+        )}
         <HeadContent />
               {/* Meta Pixel Code - GoMovers. Not on /book/: that address is a customer's private link. */}
         <script
@@ -367,6 +387,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(trackContactClicks, []);
 
   return (
     <QueryClientProvider client={queryClient}>

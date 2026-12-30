@@ -14,6 +14,7 @@ import { ClientOnly } from "@/components/ClientOnly";
 import { num, rating, roundedTotal, total, useReviews } from "@/lib/reviews";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
+import { gaEvent } from "@/lib/analytics";
 import { CALL_OUT_MIN, money, TRUCKS, type Estimate } from "@/data/pricing";
 
 export const Route = createFileRoute("/")({
@@ -325,6 +326,7 @@ function BookingPanel() {
       setSubmitted(true);
       const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
       if (w.fbq) w.fbq("track", "Lead");
+      gaEvent("generate_lead");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
@@ -372,6 +374,7 @@ function BookingPanel() {
                 </p>
                 <Link
                   to="/book/$token"
+                  reloadDocument // leaves Google and Meta behind: the address is private
                   params={{ token: book.token }}
                   className="mt-3 block rounded-xl bg-brand px-5 py-3 text-base font-bold text-brand-foreground shadow-sm transition hover:opacity-90"
                 >

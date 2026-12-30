@@ -562,6 +562,7 @@ function ResultActions({ result, onClose }: { result: ChatLeadResponse; onClose:
         <>
           <Link
             to="/book/$token"
+            reloadDocument // leaves Google and Meta behind: the address is private
             params={{ token: result.book.token }}
             onClick={() => {
               trackChatStep("book_click");
@@ -578,10 +579,18 @@ function ResultActions({ result, onClose }: { result: ChatLeadResponse; onClose:
       )}
       {result.whatsapp_url && (
         <a
-          href={result.whatsapp_url}
+          // GA4 reports the address of every outside link, and the text carries the customer's
+          // name and move: it is only added when WhatsApp opens.
+          href={result.whatsapp_url.split("?")[0]}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackChatStep("whatsapp_click")}
+          onClick={(e) => {
+            e.preventDefault();
+            trackChatStep("whatsapp_click");
+            const w = window.open(result.whatsapp_url!, "_blank");
+            if (w) w.opener = null;
+            else window.location.assign(result.whatsapp_url!);
+          }}
           className={`rounded-xl px-4 py-2.5 text-center text-sm font-bold transition ${
             result.book
               ? "border border-border text-primary hover:border-brand"

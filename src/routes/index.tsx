@@ -20,8 +20,8 @@ import { CALL_OUT_MIN, money, TRUCKS, type Estimate } from "@/data/pricing";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Book a Move — GoMovers | Gold Coast · Brisbane · Byron Bay" },
-      { name: "description", content: "Honest hourly rates. 2 movers + truck. See your price in 2 minutes. Fully insured. 1,522+ five-star reviews." },
+      { title: "Removalists Gold Coast & Brisbane | GoMovers" },
+      { name: "description", content: "Removalists on the Gold Coast, Brisbane and Byron Bay. 2 movers + truck, fuel and blankets included. See your price in 2 minutes. 4.9★ from 1,700+ reviews." },
     ],
     links: [{ rel: "canonical", href: "https://gomovers.com.au/" }],
     scripts: [
@@ -637,7 +637,7 @@ function IndexPage() {
             {/* Trust badges */}
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl bg-secondary p-4 sm:grid-cols-4">
               {[
-                { label: "1,522 5-star reviews", icon: Star },
+                { label: `${roundedTotal(reviews)} reviews`, icon: Star },
                 { label: "4,200+ moves served", icon: Truck },
                 { label: "Fully insured $50k", icon: Shield },
                 { label: "Door-to-door billing", icon: Home },

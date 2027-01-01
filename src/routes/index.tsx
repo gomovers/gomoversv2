@@ -15,7 +15,7 @@ import { num, rating, roundedTotal, total, useReviews } from "@/lib/reviews";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
 import { gaEvent } from "@/lib/analytics";
-import { CALL_OUT_MIN, money, TRUCKS, type Estimate } from "@/data/pricing";
+import { CALL_OUT_MIN, money, type Estimate } from "@/data/pricing";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -496,10 +496,10 @@ function BookingPanel() {
 }
 
 function EstimateSummary({ estimate }: { estimate: Estimate }) {
-  const { hourly, callOut, minHours } = estimate;
+  const { trucks, callOut, minHours } = estimate;
   const rows: [string, string, string | null][] = [];
-  if (hourly) {
-    for (const t of TRUCKS) {
+  if (trucks.length) {
+    for (const t of trucks) {
       rows.push([
         `${t.name} (${t.volume} m³)`,
         `${money(t.hourly)}/hr + GST`,

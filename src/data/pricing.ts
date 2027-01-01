@@ -65,7 +65,7 @@ export const CALL_OUT_ZONES: CallOutZone[] = [
       "carindale", "belmont", "chandler", "rochedale", "cannon hill", "morningside", "norman park",
       "hawthorne", "balmoral", "bulimba", "murarrie", "tingalpa", "hemmant", "wynnum", "wynnum west",
       "manly", "manly west", "lota", "fortitude valley", "new farm", "teneriffe", "newstead",
-      "bowen hills", "spring hill", "petrie terrace", "paddington", "milton", "auchenflower", "toowong",
+      "bowen hills", "spring hill", "petrie terrace", "petrie", "paddington", "milton", "auchenflower", "toowong",
       "taringa", "st lucia", "indooroopilly", "chapel hill", "kenmore", "fig tree pocket", "brookfield",
       "pullenvale", "moggill", "bellbowrie", "sherwood", "corinda", "graceville", "chelmer", "oxley",
       "darra", "inala", "richlands", "forest lake", "doolandella", "durack", "jindalee",
@@ -132,6 +132,18 @@ export const TRUCKS = [
   { id: "big", name: "8.2 ton truck", volume: 32, hourly: RATE_LARGE },
 ] as const;
 
+const isOffice = (service: string, size: string) =>
+  service === "office" || (service !== "single" && /office/i.test(size));
+
+/** Small jobs (single items, studios, 1 bedroom) are offered the 4.5 ton truck only; bigger ones, both. */
+export const trucksFor = (service: string, size: string) =>
+  TRUCKS.filter(
+    (t) =>
+      t.id === "small" ||
+      isOffice(service, size) ||
+      (service !== "single" && !/^(studio|1)/i.test(size.trim())),
+  );
+
 /** 2 hours for studio to 2-bedroom moves inside the nearest zone, 3 hours otherwise. */
 export function minHoursFor(size: string, callOut: number | null): number {
   const big = /^([3-9]|4\+)/.test(size.trim());
@@ -139,8 +151,10 @@ export function minHoursFor(size: string, callOut: number | null): number {
 }
 
 export type Estimate = {
-  /** False when the job is quoted individually (offices, single items, packing, pianos). */
+  /** True when the customer can book it online: house moves only. */
   hourly: boolean;
+  /** Trucks to quote by the hour; empty when a person has to price the job (packing, pianos). */
+  trucks: { id: string; name: string; volume: number; hourly: number }[];
   /** Call-out fee, or null when it still has to be confirmed. */
   callOut: number | null;
   minHours: number;
@@ -154,5 +168,12 @@ export function estimateFor(input: {
 }): Estimate {
   const callOut = callOutFee(input.origin, input.destination);
   const hourly = ["local", "large"].includes(input.service) && !/office/i.test(input.size);
-  return { hourly, callOut, minHours: minHoursFor(input.size, callOut) };
+  const { service, size } = input;
+  const priced = ["local", "large", "single", "office"].includes(service);
+  return {
+    hourly,
+    callOut,
+    trucks: priced ? trucksFor(service, size).map((t) => ({ ...t })) : [],
+    minHours: isOffice(service, size) ? 3 : minHoursFor(service === "single" ? "" : size, callOut),
+  };
 }
